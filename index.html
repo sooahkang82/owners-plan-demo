@@ -40,7 +40,7 @@ button{font:inherit;color:inherit}
 .steps button.done{border-color:var(--p-line);color:var(--ink2)}
 .steps button.on{border-color:var(--p);color:var(--p)}
 
-main{overflow-x:clip;max-width:1180px;margin:0 auto;padding:36px 28px 130px;min-height:70vh}
+main{overflow-x:clip;max-width:1180px;margin:0 auto;padding:36px 28px 44px;min-height:70vh}
 .page{animation:in .38s cubic-bezier(.2,.7,.2,1) both}
 .page.back{animation-name:inb}
 @keyframes in{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
@@ -257,6 +257,108 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:2px}
 @media (max-width:900px){.flow{flex-direction:column;align-items:stretch;gap:14px}.flow em{display:none}.fs{flex-direction:row;text-align:left;gap:12px}.fs b{display:block}.say .s2{font-size:34px}.band{padding:22px 18px}}
 .cta{border:0;background:var(--p);color:#fff;border-radius:99px;padding:17px 34px;font-size:17px;font-weight:700;cursor:default;box-shadow:0 14px 30px -14px rgba(98,70,229,.9);margin-top:26px}
 
+/* ---------- 한 줄 결론, 대환 비교 ---------- */
+.conc{margin-top:14px}
+.conc .t{font-size:21px;font-weight:700;letter-spacing:-.025em;line-height:1.45;color:var(--ink)}
+.conc .n{font-size:14.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
+.conc .n b{color:var(--p-ink);margin-right:6px}
+.conc .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.conc .btns button{border:0;border-radius:99px;padding:11px 20px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;background:var(--p);color:#fff}
+.conc .btns button.sub{background:#fff;color:var(--p-ink);box-shadow:inset 0 0 0 1.5px var(--p-line)}
+.conc .msg{font-size:13px;color:var(--p-ink);margin-top:8px;min-height:1px}
+.rt{margin-top:14px;border-top:1px solid var(--line)}
+.rt>div{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:center}
+.rt>div.h{font-size:12.5px;color:var(--ink3);font-weight:600;padding:8px 0}
+.rt>div span:not(:first-child){text-align:right;font-weight:700}
+.rt .up{color:var(--no)}.rt .dn{color:var(--ok)}
+details.more{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+details.more>summary{font-size:15px;font-weight:700;color:var(--ink)}
+details.more>summary small{font-size:12.5px;font-weight:500;color:var(--ink3);margin-left:6px}
+/* ---------- 6단계 더 살펴보기 (역산 · 세금 · 대환) ---------- */
+.x6{margin-top:26px;border:1px solid var(--line);border-radius:20px;padding:22px;background:#FBFBFD}
+.x6h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.x6h b{font-size:18px}
+.lev{padding:16px 0;border-top:1px solid var(--line)}
+.lev:first-of-type{border-top:0}
+.lev .nm{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:700;font-size:15px}
+.lev .nm span{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.lev .nm span small{font-size:13px;font-weight:600;color:var(--ink3);margin-right:6px;letter-spacing:0}
+.lev .tr{height:12px;background:var(--chk-bg);border-radius:99px;position:relative;margin-top:10px}
+.lev .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#C9CCD6}
+.lev .tr i.to{background:var(--p);opacity:.9;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.lev .tr em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:2px}
+.cps{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cps button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;font-family:inherit;transition:all .15s}
+.cps button[aria-pressed=true]{border-color:var(--p);background:var(--p-soft);color:var(--p-ink)}
+.lev .s{font-size:13px;color:var(--ink3);margin-top:8px}
+.tx{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.tx button{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font-family:inherit;transition:all .15s}
+.tx button[aria-pressed=true]{border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+.tx button .a{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.tx button .b{font-size:26px;font-weight:800;letter-spacing:-.04em;margin-top:6px;color:var(--ink)}
+.tx button .c{font-size:12.5px;color:var(--ink3);margin-top:2px}
+.tx button.na{opacity:.6}
+@media(max-width:820px){.tx{grid-template-columns:1fr}}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.big2>div{border-radius:16px;padding:16px 18px;background:var(--ok-bg)}
+.big2>div.bad{background:var(--no-bg)}
+.big2 .l{font-size:13px;font-weight:700;color:var(--ink2)}
+.big2 .v{font-size:30px;font-weight:800;letter-spacing:-.04em;margin-top:2px;color:var(--ok)}
+.big2>div.bad .v{color:var(--no)}
+.big2 .d{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.txb{margin-top:14px}
+.txb button{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;margin-top:8px;cursor:pointer;font-family:inherit;transition:all .15s}
+.txb button[aria-pressed=true]{border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+.txb button.na{opacity:.62}
+.txb .nm{font-size:14px;font-weight:700}
+.txb .nm .st{margin-left:6px}
+.txb .tr{height:10px;background:var(--chk-bg);border-radius:99px;position:relative;overflow:hidden}
+.txb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#C9CCD6}
+.txb button.best .tr i{background:var(--p)}
+.txb b{font-size:17px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+@media(max-width:820px){.big2{grid-template-columns:1fr}.txb button{grid-template-columns:1fr auto}.txb .tr{display:none}}
+/* ---------- 금융사별 심사 기준 ---------- */
+.lsel{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.lsel>b{font-size:13.5px;margin-right:4px}
+.lsel button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.lsel button[aria-pressed=true]{border-color:var(--p);background:var(--p-soft);color:var(--p-ink)}
+.lsel button i{width:8px;height:8px;border-radius:50%;background:var(--chk)}
+.lsel button i.ok{background:var(--ok)}.lsel button i.warn{background:#D48A0C}.lsel button i.no{background:var(--no)}
+.lt{margin-top:10px;border-top:1px solid var(--line)}
+.lt>div{display:grid;grid-template-columns:1.1fr 1.2fr 1.2fr auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.lt>div.h{font-size:12.5px;color:var(--ink3);font-weight:600;padding:8px 0}
+.lt small{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
+.lt .tg{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:6px;background:var(--chk-bg);color:var(--chk);white-space:nowrap}
+.lt .tg.pub{background:var(--ok-bg);color:var(--ok)}
+.lp{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.lp>div{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.lp small{display:block;font-size:12.5px;font-weight:500;color:var(--ink3)}
+@media(max-width:820px){.lt>div{grid-template-columns:1fr auto}.lt>div span:nth-child(2),.lt>div span:nth-child(3){display:none}.lt>div.h{display:none}}
+/* ---------- 출점 후 관리 ---------- */
+.af-hero{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:22px}
+.af-hero .n{font-size:68px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.af-hero .n small{display:block;font-size:13px;font-weight:600;color:var(--ink3);letter-spacing:0;margin-bottom:8px}
+.af-hero .n.was{color:var(--ink3)}
+.af-hero .ar{font-size:34px;color:var(--ink3)}
+.af-hero .dl{font-size:15px;font-weight:800;border-radius:99px;padding:8px 16px}
+.af-hero .dl.bad{background:var(--no-bg);color:var(--no)}.af-hero .dl.good{background:var(--ok-bg);color:var(--ok)}
+.af-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:20px}
+.af-in{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
+.af-in label{font-size:12px;color:var(--ink3);font-weight:600;display:block}
+.af-in input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 10px;font-size:15px;font-weight:700;font-family:inherit;margin-top:4px;outline:none;text-align:right}
+.af-in input:focus{border-color:var(--p)}.af-in input.low{border-color:#F0B8AF;background:#FFF7F5;color:var(--no)}
+.af-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.ghost{border:0;background:var(--chk-bg);color:var(--ink2);border-radius:99px;padding:9px 16px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.pill{display:inline-flex;gap:6px;background:#E9E9F0;border-radius:99px;padding:4px}
+.pill button{border:0;background:none;border-radius:99px;padding:8px 16px;font-size:14px;font-weight:700;color:var(--ink2);cursor:pointer;font-family:inherit;transition:all .2s}
+.pill button[aria-pressed=true]{background:#fff;color:var(--p-ink);box-shadow:0 1px 3px rgba(20,20,40,.12)}
+.bars{margin-top:14px}
+.bars>div{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;padding:9px 0;font-size:14px}
+.bars .tr{height:12px;background:var(--chk-bg);border-radius:99px;position:relative;overflow:hidden}
+.bars .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--p);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.bars .tr i.base{background:#C9CCD6}
+.bars b{text-align:right;font-size:15px}
+@media(max-width:820px){.af-in{grid-template-columns:repeat(3,1fr)}.af-hero .n{font-size:48px}.bars>div{grid-template-columns:110px 1fr 56px}}
 /* ---------- AI에게 물어보기 ---------- */
 .qa-card{margin-top:26px;border:1px solid var(--p-line);border-radius:18px;padding:22px;background:#fff}
 .qa-ex{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -313,7 +415,7 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:2px}
 .or.na .x{color:var(--ink3);font-weight:500!important}
 @media (max-width:900px){.oh{display:none}.or{grid-template-columns:1fr 1fr}.or>span:first-child{grid-column:1/-1}}
 /* 하단 이동 */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:400;background:var(--bg);border-top:1px solid var(--line);padding:12px 28px 14px}
+.nav{background:var(--bg);border-top:1px solid var(--line);padding:18px 28px 34px;margin-top:8px}
 .nav div{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:12px}
 .nav button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer;transition:all .2s}
 .nav button.nx{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -321,12 +423,15 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:2px}
 
 @media (max-width:900px){
   .top-in{padding:12px 16px;gap:10px;flex-wrap:wrap}.steps{padding:0 16px 10px}.steps button{font-size:0}.steps button b{font-size:12px}
-  main{padding:24px 16px 110px}.n3 .v{font-size:24px}.n3>div+div{padding-left:12px}h1{font-size:26px}.hero{font-size:54px}
+  main{padding:24px 16px 36px}.n3 .v{font-size:24px}.n3>div+div{padding-left:12px}h1{font-size:26px}.hero{font-size:54px}
   .cols{grid-template-columns:1fr;gap:26px}.k4,.cmp,.cmp.c4{grid-template-columns:1fr 1fr}.k5{grid-template-columns:1fr 1fr}.vd{flex-direction:column;align-items:flex-start}.cmp.c4>div:nth-child(3){border-left:0;padding-left:0}.k4 div:nth-child(3){border-left:0;padding-left:0}
   .sl .g{grid-template-columns:1fr 1fr}.fund{flex-direction:column;align-items:stretch}.stack{width:100%;height:200px}
   #map{height:320px}.report{padding:22px}.gauge{margin:0 auto}.demo{display:none}.nav{padding:16px}
 }
 </style>
+<link rel="stylesheet" href="ui/home.css">
+<link rel="stylesheet" href="ui/features.css">
+<link rel="stylesheet" href="ui/staff.css">
 </head>
 <body>
 <header class="top">
@@ -338,7 +443,7 @@ details[open] summary::after{transform:rotate(-135deg);margin-top:2px}
     </div>
     <div class="sp"></div>
     <span class="demo">과제 데모 · 가상 데이터</span>
-    <div class="seg" role="group" aria-label="화면 전환"><button data-view="owner" aria-pressed="true">사장님 화면</button><button data-view="staff" aria-pressed="false">심사 참고 화면</button></div>
+    <div class="seg" role="group" aria-label="화면 전환"><button data-view="owner" aria-pressed="true">사장님 화면</button><button data-view="after" aria-pressed="false">출점 후 관리</button><button data-view="staff" aria-pressed="false">심사 참고 화면</button></div>
   </div>
   <nav class="steps" id="steps" aria-label="진행 단계"></nav>
 </header>
@@ -395,7 +500,7 @@ const combo = () => (tab === '확인시' && D.조합.확인시) ? D.조합.확�
 const simv = () => (tab === '확인시' && D.생존.확인시) ? D.생존.확인시 : D.생존.기본;
 const listing = () => D.매물 && D.매물.선택.length ? D.매물.선택[Math.min(pick, D.매물.선택.length - 1)] : null;
 const fundsOf = () => { const l = listing(); return (l && l.자금) || D.자금; };
-const modelReady = v => v && (v.모델 === 'v2' || v.모델 === 'v3');
+const modelReady = v => v && ['v2', 'v3', 'v4'].includes(v.모델);
 const reviewBox = () => !D.재검토 ? '' : `<div class="alert rv"><i></i><div><b>출점을 다시 살펴보길 권해요</b><span>${[D.재검토.여유현금 ? `월 여유 현금 ${won(D.요약.월여유현금.값)}` : '', D.재검토.비율 ? `희망자금이 필요 자금의 ${pct(D.재검토.비율값, 0)}` : '', `연체 ${esc(D.요약.연체)}`].filter(Boolean).join(' · ')}</span></div></div>`;
 
 /* ---------- 1 시작 ---------- */
@@ -423,16 +528,20 @@ function p1() {
     <div class="fs"><i>${ICON.bag}</i><b>핀다에서 대출 신청</b><span>결과를 보고 사장님이 결정</span></div>
   </div>
   ${API ? `<div class="form rv">
+    <div class="fgrp"><b>세 가지만 알려 주세요</b>
+      <div class="fg">${fld('업종', '업종', {options: sectors, blank: '업종 고르기'})}${fld('관심상권', '관심 상권', {options: areas, blank: '상권 고르기'})}${fld('가진자금', '가진 자금', {unit: '만 원', ph: '예: 2000'})}</div></div>
+    <details class="more" id="more" ${MORE ? 'open' : ''}><summary>더 정확하게 보기<small>비운 칸은 기본값으로 계산해요</small></summary>
     <div class="fgrp"><b>어떤 가게를 여시나요?</b>
-      <div class="fg">${fld('업종', '업종', {options: sectors, blank: '업종 고르기'})}${fld('관심상권', '관심 상권', {options: areas, blank: '상권 고르기'})}
+      <div class="fg">
         <div class="fld wide"><span>출점 유형</span><div class="seg2">${OPTS.출점유형.map(x => `<button type="button" data-kind="${x}" aria-pressed="${FORM.출점유형 === x}">${x === '사업장 이전' ? '이전' : x === '2호점 출점' ? '2호점' : x}</button>`).join('')}</div></div></div></div>
     <div class="fgrp"><b>자금</b>
-      <div class="fg">${fld('가진자금', '가진 자금', {unit: '만 원', ph: '예: 2000'})}${fld('희망대출', '희망 대출 금액', {unit: '만 원', ph: '예: 5000'})}${fld('기존대출잔액', '기존 대출 잔액', {unit: '만 원', ph: '없으면 0'})}${fld('기존대출금리', '기존 대출 금리', {unit: '%', ph: '예: 5.5', help: '비우면 한국은행 평균(가정)'})}
+      <div class="fg">${fld('희망대출', '희망 대출 금액', {unit: '만 원', ph: '예: 5000', help: '비우면 총 필요 자금 − 가진 자금'})}${fld('기존대출잔액', '기존 대출 잔액', {unit: '만 원', ph: '없으면 0'})}${fld('기존대출금리', '기존 대출 금리', {unit: '%', ph: '예: 5.5', help: '비우면 한국은행 평균(가정)'})}
         ${fld('인테리어견적', '인테리어·장비 견적', {unit: '만 원', opt: true, help: '넣으면 가정 대신 이 값을 써요'})}</div></div>
     <div class="fgrp"><b>사장님</b>
       <div class="fg">${fld('대표나이', '대표 나이', {unit: '세', ph: '예: 38'})}${fld('직원수', '직원 수', {unit: '명', ph: '예: 2'})}${fld('연체', '최근 1년 연체', {options: OPTS.연체.map(x => ({v: x, t: x}))})}${fld('신용점수', '신용점수', {unit: '점', opt: true, help: '비우면 750점(가정)'})}</div></div>
     ${has ? `<div class="fgrp"><b>기존 가게</b>
-      <div class="fg">${fld('월매출', '월매출', {unit: '만 원', ph: '예: 2500'})}${fld('월비용', '월비용', {unit: '만 원', ph: '예: 1900', help: '재료비·인건비·임차료 등 전부'})}${fld('업력개월', '영업한 기간', {unit: '개월', opt: true, help: '비우면 36개월(가정)'})}</div></div>` : ''}
+      <div class="fg">${fld('월매출', '월매출', {unit: '만 원', ph: '예: 2500', help: '비우면 같은 업종 평균'})}${fld('월비용', '월비용', {unit: '만 원', ph: '예: 1900', help: '재료비·인건비·임차료 등 전부'})}${fld('업력개월', '영업한 기간', {unit: '개월', opt: true, help: '비우면 36개월(가정)'})}</div></div>` : ''}
+    </details>
     ${ERR ? `<div class="alert"><i></i><div><b>${esc(ERR)}</b></div></div>` : ''}
     <div class="fbtn"><button class="cta" type="button" data-calc="1" ${BUSY ? 'disabled' : ''} style="cursor:pointer;margin-top:0">${BUSY ? '계산하는 중…' : '이 정보로 계산하기'}</button>
       <span class="mapnote">입력값은 저장하지 않아요. 새로고침하면 사라져요 · 실서비스에서는 핀다 앱 정보로 자동 입력돼요</span></div>
@@ -466,7 +575,7 @@ async function calcLive(body, opt = {}) {
     const j = await r.json();
     if (!r.ok) throw new Error(j.오류 || '계산하지 못했어요');
     if (seq !== calcSeq) return;
-    D = j; AI = null; ADV = null; AIWAIT = true; AIERR = null; tab = '기본'; selMk = null; BUSY = false;
+    D = j; AI = null; ADV = null; AIWAIT = true; AIERR = null; tab = '기본'; selMk = null; BUSY = false; RVT = -1; RVS = {}; TXS = null; AFID = null;
     pick = Math.max(0, (D.매물 ? D.매물.선택 : []).findIndex(l => l.id === D.자금매물));
     history.replaceState(null, '', location.pathname + location.search);
     if (opt.step) go(opt.step); else { const y = scrollY; dir = 1; render(); scrollTo({top: y}); }
@@ -655,6 +764,7 @@ function p4() {
   <div class="cols" style="margin-top:22px">
     <div>
       ${c.경고.map(x => `<div class="alert w rv" style="margin-top:0;margin-bottom:10px"><i></i><div><span>${esc(plain(x.replace(/^LP\d+: /, '')))}</span></div></div>`).join('')}
+      ${lenderOwner()}
       ${c.선택 ? `<details class="rv" style="margin-top:8px"><summary>왜 이 조합인지 자세히</summary><ul class="srcs"><li>${esc(c.선택.이유)}</li></ul>
         ${c.최소비용 && !c.선택.최소비용과같음 ? `<div class="dl">
         <div><span><b>비교: 총 비용이 가장 적은 조합</b><br><span class="muted">${c.최소비용.rows.map(r => esc(r.상품명) + ' ' + won(r.금액)).join(' + ')}</span></span><span></span></div>
@@ -798,6 +908,7 @@ function aiBlock() {
 function p6() {
   const s = D.요약, c = D.조합.기본 || D.조합.확인시, v = D.생존.기본, todo = todoItems(), g = D.진단;
   return `<div class="kicker">6 / 6 · 결과 요약</div><h1>${esc(s.관심지역 || s.지역)} ${esc(s.업종)} ${esc(s.희망용도 || '')}</h1>
+  ${concBlock()}
   <div class="report rv">
     <div class="sumrow">${g ? st(g.판정) : ''}${D.재검토 ? '<span class="st no">출점 재검토 권고</span>' : ''}${D.참고용 ? '<span class="st warn">참고용(매물 확정 전)</span>' : ''}</div>
     <div class="band say">
@@ -814,6 +925,7 @@ function p6() {
     </div>
     ${aiBlock()}
     ${optionBlock()}
+    ${x6Block()}
     <details><summary>확인 필요 ${todo.length}개</summary><ul class="ck">${todo.map(([a, b]) => `<li><label><input type="checkbox"><span>${esc(a)}<small>${esc(b)}</small></span></label></li>`).join('')}</ul></details>
     <details><summary>이렇게 판단했어요 ${D.규칙.length}개</summary><div class="dl">${D.규칙.map(r => `<div data-rule="${esc(r.번호)}"><span><span class="st chk">${esc(ruleLabel(r.번호))}</span></span><span>${esc(r.내용)}</span></div>`).join('')}</div></details>
     <div id="qa"></div>
@@ -821,7 +933,99 @@ function p6() {
   </div>`;
 }
 
+/* ---------- 6단계 더 살펴보기: 확률 올리기(engine/reverse.py) · 세금 비교(engine/tax.py) · 대출 갈아타기(engine/refi.py) ---------- */
+let X6 = null, RVT = -1, RVS = {}, TXS = null;
+const p1d = v => (v * 100).toFixed(1) + '%';
+function revBody() {
+  const r = D.역산; if (!r) return '<p class="mapnote">매물이 정해져야 계산할 수 있어요</p>';
+  const bar = (base, to, goal) => `<div class="tr"><i style="width:${base * 100}%"></i>${to > base + 1e-9 ? `<i class="to" style="left:${base * 100}%;width:${(to - base) * 100}%"></i>` : ''}${goal ? `<em style="left:${goal * 100}%"></em>` : ''}</div>`;
+  const head = `<div class="pill" style="margin-top:14px"><button type="button" data-rvt="-1" aria-pressed="${RVT === -1}">방법별로 보기</button>${r.목표.map((g, i) => `<button type="button" data-rvt="${i}" aria-pressed="${RVT === i}">${Math.round(g.목표 * 100)}%까지 올리려면</button>`).join('')}</div>`;
+  let body;
+  if (RVT === -1) body = r.레버.map((l, li) => {
+    if (l.해당없음 || !l.단계.length) return `<div class="lev"><div class="nm">${esc(l.이름)}<span><small>해당 없음</small></span></div><div class="s">${esc(l.문장 || '')}</div></div>`;
+    const ok = l.단계.filter(s => !s.안전기준초과), best = ok.length ? ok.reduce((a, b) => b.생존확률 > a.생존확률 ? b : a) : l.단계[0];
+    const si = RVS[li] != null ? RVS[li] : l.단계.indexOf(best), s = l.단계[si];
+    return `<div class="lev"><div class="nm">${esc(l.이름)}<span><small>${p1d(r.기준)} →</small>${p1d(s.생존확률)}</span></div>${bar(r.기준, s.생존확률)}
+      <div class="cps">${l.단계.map((x, i) => `<button type="button" data-rvs="${li}:${i}" aria-pressed="${i === si}">${esc(x.변경)}</button>`).join('')}</div>
+      <div class="s">${s.방식 ? esc(s.방식) + ' · ' : ''}${s.안전기준초과 ? '매달 감당하기 어려운 기간이에요 · ' : ''}${Math.abs(s.차이) < r.의미있는차이 ? '거의 그대로예요' : (s.차이 > 0 ? '+' : '−') + Math.abs(s.차이 * 100).toFixed(1) + '%p'}</div></div>`; }).join('');
+  else { const g = r.목표[RVT];
+    body = g.이미달성 ? `<div class="lev"><div class="nm">${esc(g.문장 || '이미 목표 이상이에요')}</div>${bar(r.기준, r.기준, g.목표)}</div>`
+      : g.레버.map(l => l.해당없음 ? `<div class="lev"><div class="nm">${esc(l.이름)}<span><small>해당 없음</small></span></div></div>`
+        : `<div class="lev"><div class="nm">${esc(l.이름)}<span class="st ${l.도달못함 ? 'warn' : 'ok'}" style="font-size:12.5px">${l.도달못함 ? '이 방법만으로는 어려워요' : esc(l.변경) + '이면 가능'}</span></div>${bar(r.기준, l.생존확률, g.목표)}<div class="s">${esc(l.문장)}</div></div>`).join(''); }
+  const flat = r.거의그대로 != null ? r.거의그대로 : r.레버.every(l => l.해당없음 || l.단계.every(s => s.차이 < r.의미있는차이)), whyFlat = (r.가정 || []).find(s => s.includes('부진 회차'));
+  const lead = flat ? `<div class="alert w" style="margin-top:14px"><i></i><div><b>${esc(r.안내 || '대출 조건을 바꿔도 거의 그대로예요')}</b><span>자기자본·권리금·대출 기간을 바꿔도 버틸 가능성은 거의 그대로예요 <button type="button" class="lnk" data-step="2" style="border:0;background:none;padding:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:inherit">다른 상권 보기</button></span>${whyFlat ? `<details style="margin-top:6px"><summary style="color:inherit">이유 보기</summary><span style="display:block;margin-top:6px">${esc(whyFlat)}</span></details>` : ''}</div></div>` : '';
+  return head + lead + body + `<p class="mapnote">회색은 지금, 보라색은 바꾼 뒤예요${RVT >= 0 ? ' · 세로선이 목표' : ''}. 가정이 많은 값이라 참고로 봐 주세요${dot('가정', (r.가정 || []).join(' · '))}</p>`;
+}
+function taxBody() {
+  const x = D.세금; if (!x) return '<p class="mapnote">매물이 정해져야 계산할 수 있어요</p>';
+  const list = x.시나리오 || []; if (!list.length) return `<p class="why" style="margin-top:12px">${esc(x.한줄 || '')}</p>`;
+  const ok = list.filter(s => s.상태 === '가능'), low = x.최저세금 || (ok.length ? ok.reduce((a, b) => b.세금합계 < a.세금합계 ? b : a).이름 : x.추천);
+  const sel = list.find(s => s.이름 === TXS) || list.find(s => s.이름 === low) || list[0], mx = Math.max(...list.map(s => s.세금합계), 1);
+  const sorted = list.slice().sort((a, b) => (a.상태 === '가능' ? 0 : 1) - (b.상태 === '가능' ? 0 : 1) || a.세금합계 - b.세금합계);
+  const tag = s => s.이름 === low ? '<span class="st ok">세금이 가장 적어요</span>' : s.상태 !== '가능' ? `<span class="st chk">${esc(s.과세유형상태 !== '가능' ? s.과세유형상태.split('(')[0] : (s.감면상태 || '참고용'))}</span>` : '';
+  const row = (k, v) => `<div><span>${k}</span><span>${v}</span></div>`, minus = v => v > 0.5 ? '−' + won(v) : won(0);
+  return `<div class="sumrow" style="margin-top:14px"><b style="font-size:16px">어떤 방식이 세금이 가장 적을까요?</b><span class="st chk">추정</span>${x.보수적추정 || x.표시 ? `<span class="st warn">${esc(x.표시 || '일부 공제 미반영, 보수적 추정')}</span>` : ''}</div>
+    <p class="why" style="margin-top:8px">${esc(x.한줄 || '')}</p>
+    <div class="txb">${sorted.map(s => `<button type="button" data-txs="${esc(s.이름)}" aria-pressed="${s === sel}" class="${s.상태 !== '가능' ? 'na' : ''} ${s.이름 === low ? 'best' : ''}">
+      <span class="nm">${esc(s.이름)}${tag(s)}</span><span class="tr"><i style="width:${s.세금합계 / mx * 100}%"></i></span><b>연 ${won(s.세금합계)}</b></button>`).join('')}</div>
+    <div class="dl" style="margin-top:14px">
+      <div><span><b>${esc(sel.이름)}</b></span><span>연 ${won(sel.세금합계)} · 월 ${won(sel.월세금, 1)}꼴</span></div>
+      ${row('부가가치세 (연)', won(sel.부가세))}
+      ${sel.의제매입세액공제 != null ? row('　의제매입세액공제 (재료 매입분)', minus(sel.의제매입세액공제)) : ''}
+      ${sel.카드발행세액공제 != null ? row('　신용카드 발행세액공제', minus(sel.카드발행세액공제)) : ''}
+      ${row('종합소득세 + 지방소득세 (연)', won(sel.소득세합계) + (sel.감면세액 > 0.5 ? ' (감면 ' + won(sel.감면세액) + ' 반영)' : ''))}
+      ${sel.감가상각비 != null ? row('　인테리어·장비 감가상각 (경비로 인정)', won(sel.감가상각비)) : ''}
+      ${row('생존 확률', '세금 전 ' + pct(x.세전생존확률, 0) + ' → 세금 후 ' + pct(sel.세후생존확률, 0) + dot('가정', '5단계 생존 확률은 세금을 넣지 않은 값이에요. 세금이 매출에 비례해 매달 나간다고 보고 다시 계산했어요'))}</div>
+    ${sel.과세유형사유 ? `<p class="mapnote">${esc(sel.이름.split(' · ')[0])}: ${esc(sel.과세유형사유)} 참고용으로만 보여 드려요.</p>` : ''}
+    ${x.감면판정 ? `<div class="ec"><div class="h"><span>창업 세액감면 (2호점)</span><span class="st ${vcls(x.감면판정.판정)}">${esc(x.감면판정.판정)}</span></div><p>${esc(x.감면판정.이유 || '')}</p>
+      ${x.감면판정.법령 ? `<details><summary>근거 보기</summary><small>${esc(x.감면판정.법령.법령명)} ${esc(x.감면판정.법령.조문번호)} “${esc(x.감면판정.법령.인용문)}”</small></details>` : ''}</div>` : ''}
+    <details><summary>세율과 가정, 출처</summary><ul class="srcs">${(x.가정 || []).map(s => `<li>${esc(plain(s))}</li>`).join('')}${(x.미반영공제 || []).length ? `<li>넣지 않은 공제: ${x.미반영공제.map(s => esc(typeof s === 'string' ? s : (s.이름 || ''))).join(' · ')}</li>` : ''}${(x.출처 || []).length ? `<li>근거 조문: ${x.출처.map(s => typeof s === 'string' ? esc(s) : esc(s.법령명 + ' ' + s.조문번호)).join(' · ')} (조회일 ${esc((x.출처[0] || {}).조회일 || '')})</li>` : ''}</ul></details>
+    <p class="mapnote">${esc(x.최종판단 || '세금은 추정이에요. 실제 세액은 세무 전문가 확인이 필요해요.')}</p>`;
+}
+function x6Tabs() { return [['rev', '버틸 가능성 올리기', D.역산], ['tax', '세금 비교', D.세금], ['refi', '대출 갈아타기', D.대환]].filter(x => x[2]); }
+function x6Body() { return X6 === 'tax' ? taxBody() : X6 === 'refi' ? refiBlock() : revBody(); }
+function x6Block() {
+  const tabs = x6Tabs(); if (!tabs.length) return '';
+  if (!tabs.some(x => x[0] === X6)) X6 = tabs[0][0];
+  return `<div class="x6" id="x6"><div class="x6h"><b>더 살펴보기</b><div class="pill">${tabs.map(([k, n]) => `<button type="button" data-x6="${k}" aria-pressed="${X6 === k}">${n}</button>`).join('')}</div></div><div id="x6b">${x6Body()}</div></div>`;
+}
+function x6Draw() { const b = $('#x6b'); if (b) b.innerHTML = x6Body(); $$('[data-x6]').forEach(e => e.setAttribute('aria-pressed', e.dataset.x6 === X6)); }
+
+/* ---------- 한 줄 결론과 기존 대출 갈아타기 (문장과 숫자는 engine/refi.py가 만든다) ---------- */
+let DEMOMSG = '';
+function concBlock() {
+  const k = D.결론; if (!k || !k.한줄) return '';
+  return `<div class="conc rv"><div class="t">${esc(k.한줄)}${k.근거 ? dot('가정', k.근거) : ''}</div>
+    ${k.다음행동 ? `<div class="n"><b>다음 행동</b>${esc(k.다음행동)}</div>` : ''}
+    <div class="btns"><button type="button" data-demo="limit">이 조합으로 한도 조회하기</button>${D.대환 ? '<button type="button" class="sub" data-demo="refi">기존 대출 갈아타기 확인하기</button>' : ''}</div>
+    <div class="msg" id="dmsg">${esc(DEMOMSG)}</div></div>`;
+}
+const signed = (v, d = 0) => (v > 0 ? '+' : v < 0 ? '−' : '') + won(Math.abs(v), d);
+function refiBig(월이자변화, 총비용변화, fee) {     // 대환의 핵심 두 숫자. 줄면 초록, 늘면 빨강
+  const a = -월이자변화, b = -총비용변화;
+  return `<div class="big2"><div class="${a < 0 ? 'bad' : ''}"><div class="l">월 이자</div><div class="v">${won(Math.abs(a), 1)} ${a < 0 ? '늘어요' : '절약'}</div><div class="d">갈아타는 금액 × 금리 차이</div></div>
+    <div class="${b < 0 ? 'bad' : ''}"><div class="l">총이자</div><div class="v">${won(Math.abs(b))} ${b < 0 ? '늘어요' : '절약'}</div><div class="d">중도상환수수료 ${won(fee)}(추정) 반영</div></div></div>`;
+}
+function refiBlock() {
+  const r = D.대환; if (!r) return '';
+  const p = r.상품, cls = r.판정 === '유리' ? 'ok' : r.판정 === '불리' ? 'warn' : 'chk', lab = r.판정 === '유리' ? '갈아타면 유리' : r.판정 === '불리' ? '지금 대출 유지가 유리' : '갈아탈 상품 없음';
+  const row = (name, a, b, diff, bad) => `<div><span>${name}</span><span>${a}</span><span>${b}</span><span class="${bad == null ? '' : bad ? 'up' : 'dn'}">${diff}</span></div>`;
+  return `<div id="refi" style="margin-top:14px"><div class="sumrow"><b style="font-size:16px">기존 대출 ${won(r.잔액)} 갈아타기</b><span class="st ${cls}">${lab}</span><span class="st chk">추정</span>${dot('추정', (r.가정 || []).join(' · '))}</div>
+    ${p && r.후 ? `${refiBig(r.월이자변화, r.총비용변화, r.중도상환수수료)}
+      <p class="mapnote">갈아탈 상품: <b>${esc(p.상품명)}</b> (${esc(p.금융사)}) ${st(p.상태)} · 금리 ${r.전.금리.toFixed(2)}% → ${r.후.금리.toFixed(2)}%${r.못갈아탄잔액 > 0 ? ' · 한도 때문에 ' + won(r.못갈아탄잔액) + '은 그대로' : ''}</p>
+      <details><summary>자세히 보기</summary><div class="rt"><div class="h"><span></span><span>갈아타기 전</span><span>갈아탄 뒤</span><span>차이</span></div>
+      ${row('금리 (연)', r.전.금리.toFixed(2) + '%', r.후.금리.toFixed(2) + '%', (r.후.금리 - r.전.금리 > 0 ? '+' : '−') + Math.abs(r.후.금리 - r.전.금리).toFixed(2) + '%p', r.후.금리 > r.전.금리)}
+      ${row('월 상환액 (원금 포함)', won(r.전.월상환, 1), won(r.후.월상환, 1), signed(r.월상환변화, 1), r.월상환변화 > 0)}
+      ${row('총이자', won(r.전.총이자), won(r.후.총이자), signed(r.총이자변화), r.총이자변화 > 0)}
+      ${row('중도상환수수료 (추정)', '-', won(r.중도상환수수료), signed(r.중도상환수수료), true)}
+      ${row('총이자 + 수수료', won(r.전.총이자), won(r.후.총이자 + r.중도상환수수료), signed(r.총비용변화), r.총비용변화 > 0)}
+      ${r.생존_전 != null ? row('새 가게 생존 확률', pct(r.생존_전), pct(r.생존_후), ((r.생존_후 - r.생존_전) * 100 >= 0 ? '+' : '−') + Math.abs((r.생존_후 - r.생존_전) * 100).toFixed(1) + '%p', r.생존_후 < r.생존_전 - 1e-9 ? true : r.생존_후 > r.생존_전 + 1e-9 ? false : null) : ''}</div>
+      <p class="mapnote">상품 20개 중 갈아타기용은 ${p.후보수}개예요. ${r.기존금리표시 === '사장님 입력' ? '금리는 사장님이 넣은 값이고 남은 기간은 추정이에요.' : '기존 대출의 금리와 남은 기간은 추정이에요. 직접 입력에서 실제 금리를 넣으면 다시 계산돼요.'}</p></details>` : `<p class="why" style="margin-top:12px">${esc(r.한줄 || '')}</p>`}</div>`;
+}
+
 /* ---------- AI에게 물어보기 (사장님 화면 6단계 전용. 규칙 R10, engine/chat.py) ---------- */
+let MORE = false;                // 1단계 '더 정확하게 보기'를 펼쳤는지
+document.addEventListener('toggle', e => { if (e.target.id === 'more') MORE = e.target.open; }, true);
 const QAWARM = {};              // 6단계를 열면 서버에 미리 한 번 알려 첫 답이 빨리 나오게 한다 (4분에 한 번)
 const QA = {}, QAFIX = {};      // QA: 이번에 주고받은 질문과 답(메모리에만). QAFIX: 발표 시연용으로 미리 만들어 고정한 답(data/qa_<id>.json)
 const QLATE = 15000;
@@ -867,6 +1071,89 @@ async function askQ(q) {
 }
 document.addEventListener('submit', e => { if (e.target.id !== 'qaf') return; e.preventDefault(); const i = $('#qai'); askQ(i.value); });
 
+/* ---------- 출점 후 관리 (계산은 engine/aftercare.py. 실제 월매출을 고치면 서버가 다시 계산한다) ---------- */
+let AF = null, AFID = null, AFBUSY = false, AFERR = '', AFT = null, AFRATE = null;
+function afChart(a) {
+  const k = a.개월수, W = 720, H = 240, L = 44, R = 12, T = 16, B = 30;
+  const hi = Math.max(...a.예상상한, ...a.실제매출) * 1.08, x = i => L + (W - L - R) * (i + .5) / k, y = v => T + (H - T - B) * (1 - v / hi), bw = Math.min(56, (W - L - R) / k * .46);
+  const band = a.예상상한.map((v, i) => `${i ? 'L' : 'M'}${x(i) - bw}, ${y(v)} L${x(i) + bw}, ${y(v)}`).join(' ') + ' ' + a.예상하한.map((v, i) => [x(i) + bw, y(v), x(i) - bw, y(v)]).reverse().map(p => `L${p[0]}, ${p[1]} L${p[2]}, ${p[3]}`).join(' ') + 'Z';
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="월별 실제 매출과 예상 범위" style="width:100%;height:auto;display:block">
+    <path d="${band}" fill="#6246E5" opacity=".1"/>
+    ${a.실제매출.map((v, i) => { const low = v < a.예상하한[i]; return `<rect x="${x(i) - bw / 2}" y="${y(v)}" width="${bw}" height="${H - B - y(v)}" rx="8" fill="${low ? '#E2705F' : '#6246E5'}"/>
+      <text x="${x(i)}" y="${y(v) - 7}" font-size="13" font-weight="800" fill="${low ? '#C2412F' : '#16171D'}" text-anchor="middle">${Math.round(v).toLocaleString('ko-KR')}</text>
+      <text x="${x(i)}" y="${H - 9}" font-size="13" fill="#8B90A0" text-anchor="middle">${i + 1}개월</text>`; }).join('')}
+    <line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#CDD0DA"/></svg>
+    <div class="legend" style="margin-top:6px"><span><i style="background:#6246E5"></i>실제 매출 (만 원)</span><span><i style="background:#E2705F"></i>예상 범위 아래</span><span><i style="background:#6246E5;opacity:.25"></i>예상 범위</span></div>`;
+}
+function afterBody() {
+  const a = AF; if (!a) return '';
+  const d = (a.지금생존확률 - a.처음생존확률) * 100, g = a.대환;
+  return `<div class="af-hero">
+      <div class="n was"><small>처음 계산</small>${pct(a.처음생존확률, 0)}</div><div class="ar">→</div>
+      <div class="n" style="color:${a.위험신호 ? 'var(--no)' : 'var(--ink)'}"><small>지금 (남은 ${a.남은개월}개월 기준)</small>${pct(a.지금생존확률, 0)}</div>
+      <span class="dl ${d < -0.5 ? 'bad' : 'good'}">${d < 0 ? '−' : '+'}${Math.abs(d).toFixed(0)}%p</span>${dot('가정', (a.가정 || []).join(' · '))}
+    </div>
+    ${a.위험신호 ? `<div class="alert" style="margin-top:18px"><i></i><div><b>위험 신호</b><span>${esc(a.위험이유 || '')}</span></div></div>` : `<div class="sumrow" style="margin-top:16px"><span class="st ok" style="font-size:13.5px;padding:6px 14px">계획 범위 안이에요 ✓</span></div>`}
+    <div class="af-card">${afChart(a)}</div>
+    ${g ? `<div class="af-card"><div class="sumrow"><b style="font-size:16px">기존 대출을 갈아타면</b><span class="st ${g.판정 === '유리' ? 'ok' : 'warn'}">${g.판정 === '유리' ? '갈아타면 유리' : '지금 대출 유지가 유리'}</span><span class="st chk">추정</span></div>
+      ${g.월이자변화 != null && g.총비용변화 != null ? refiBig(g.월이자변화, g.총비용변화, g.중도상환수수료 || 0) : ''}
+      <p class="mapnote">${esc(g.상품명)}으로 갈아타는 경우예요 (추정)</p>
+      <details><summary>자세히 보기 · 버틸 가능성은 얼마나 달라지나요</summary><div class="bars"><div><span>지금</span><span class="tr"><i class="base" style="width:${a.지금생존확률 * 100}%"></i></span><b>${pct(a.지금생존확률, 0)}</b></div>
+        ${g.대환후생존확률 != null ? `<div><span>갈아탄 뒤</span><span class="tr"><i style="width:${g.대환후생존확률 * 100}%"></i></span><b>${pct(g.대환후생존확률, 0)}</b></div>` : ''}</div>
+      <p class="mapnote">${esc(g.한줄 || '')}</p></details></div>` : ''}
+    <details><summary>어떻게 계산했나요</summary><ul class="srcs">${(a.문장 || []).slice(1).map(s => `<li>${esc(plain(s))}</li>`).join('')}</ul></details>`;
+}
+function after() {
+  if (AFID !== D.id) { AF = D.출점후 || null; AFID = D.id; AFERR = ''; AFRATE = null; }
+  const s = D.요약;
+  if (!AF) return `<div class="kicker">출점 후 관리</div><h1>매물이 정해지면<br>볼 수 있어요</h1><p class="lead">출점 계획(필요 자금, 대출 조합, 생존 확률)이 계산된 뒤에 쓸 수 있어요.</p>`;
+  return `<div class="kicker">출점 후 관리 · ${esc(s.관심지역 || s.지역)} ${esc(s.업종)}</div>
+  <h1>개점 ${AF.개월수}개월,<br>계획대로 가고 있을까요?</h1>
+  <div class="af-card rv" style="margin-top:22px"><div class="sumrow"><b style="font-size:16px">월 실제 매출</b>${AF.예시데이터 ? `<span class="st warn">${esc(AF.예시표시 || '예시 데이터')}</span>` : '<span class="st chk">직접 넣은 값 · 저장하지 않아요</span>'}</div>
+    <div class="af-in">${AF.실제매출.map((v, i) => `<div><label>${i + 1}개월 (만 원)</label><input data-af="${i}" type="number" min="0" inputmode="decimal" value="${Math.round(v)}" class="${v < AF.예상하한[i] ? 'low' : ''}" ${API ? '' : 'disabled'}></div>`).join('')}</div>
+    ${D.대환 && API ? `<div class="af-tools" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><b style="font-size:14px">기존 대출 금리</b>
+      <span class="inw" style="max-width:120px"><input id="afrate" type="number" min="0.1" max="30" step="0.1" inputmode="decimal" value="${(AF.기존대출금리 != null ? AF.기존대출금리 : D.대환.전.금리).toFixed(2).replace(/\.?0+$/, '')}" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:9px 34px 9px 12px;font-size:15px;font-weight:700;font-family:inherit;text-align:right;outline:none"><em>%</em></span>
+      <span class="mapnote" style="margin:0">${AF.기존대출금리_입력 ? '직접 넣은 금리예요' : '실제 금리를 몰라 평균 금리로 추정했어요. 실제 금리를 넣어 보세요'} · 잔액 ${won(D.대환.잔액)}</span></div>` : ''}
+    <div class="af-tools">${API ? `<button class="ghost" type="button" data-afset="good">계속 잘될 때</button><button class="ghost" type="button" data-afset="demo">예시로 되돌리기</button><span class="mapnote" id="afmsg" style="margin:0">숫자를 고치면 바로 다시 계산해요</span>` : '<span class="mapnote" style="margin:0">서버로 열면 숫자를 고쳐 다시 계산할 수 있어요</span>'}</div></div>
+  <div id="afb" class="rv">${afterBody()}</div>`;
+}
+async function afCalc(actual) {
+  if (!API) return;
+  const id = D.id, m = $('#afmsg'); if (m) m.textContent = '다시 계산하는 중…';
+  try {
+    const r = await fetch('/api/after', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id, live: !!D.실시간, actual, rate: AFRATE})});
+    const j = await r.json(); if (D.id !== id) return;
+    if (j.오류) { if (m) m.textContent = j.오류; return; }
+    AF = j; const b = $('#afb'); if (b) b.innerHTML = afterBody();
+    $$('[data-af]').forEach((e, i) => e.classList.toggle('low', +e.value < AF.예상하한[i]));
+    const m2 = $('#afmsg'); if (m2) m2.textContent = '숫자를 고치면 바로 다시 계산해요';
+    const tag = $('.af-card .sumrow .st'); if (tag) { tag.className = 'st ' + (AF.예시데이터 ? 'warn' : 'chk'); tag.textContent = AF.예시데이터 ? (AF.예시표시 || '예시 데이터') : '직접 넣은 값 · 저장하지 않아요'; }
+  } catch (e) { if (m) m.textContent = '다시 계산하지 못했어요'; }
+}
+document.addEventListener('input', e => { if (e.target.id === 'afrate') { const v = +e.target.value; AFRATE = v > 0 ? v : null; clearTimeout(AFT); AFT = setTimeout(() => afCalc($$('[data-af]').map(x => +x.value || 0)), 500); return; }
+  if (!e.target.dataset || e.target.dataset.af == null) return;
+  clearTimeout(AFT); AFT = setTimeout(() => afCalc($$('[data-af]').map(x => +x.value || 0)), 450); });
+
+/* ---------- 금융사별 심사 기준 (판정은 engine/lender.py, 기준은 config/금융사기준.json) ---------- */
+let LND = null;                 // 심사 참고 화면에서 고른 금융사 (null이면 AI 심사 의견)
+const rcls = r => r === '충족' ? 'ok' : r === '미충족' ? 'no' : 'chk';
+function lenderSel() {
+  const x = D.금융사심사; if (!x || !(x.금융사 || []).length) return '';
+  return `<div class="lsel"><b>금융사 기준으로 보기</b><button type="button" data-lnd="" aria-pressed="${!LND}">전체 (AI 의견)</button>${x.금융사.map(l => `<button type="button" data-lnd="${esc(l.이름)}" aria-pressed="${LND === l.이름}"><i class="${vcls(l.의견)}"></i>${esc(l.이름)}</button>`).join('')}</div>`;
+}
+function lenderTable(l) {
+  const order = {'미충족': 0, '확인 필요': 1, '충족': 2}, rows = l.항목.slice().sort((a, b) => order[a.결과] - order[b.결과]);
+  return `<div class="af-card" style="margin-top:20px"><div class="sumrow"><b style="font-size:16px">${esc(l.이름)} 기준 항목별 결과</b><span class="st no">미충족 ${rows.filter(r => r.결과 === '미충족').length}</span><span class="st chk">확인 필요 ${rows.filter(r => r.결과 === '확인 필요').length}</span><span class="st ok">충족 ${rows.filter(r => r.결과 === '충족').length}</span></div>
+    <div class="lt"><div class="h"><span>항목</span><span>금융사 기준</span><span>이 사장님</span><span>결과</span></div>
+    ${rows.map(r => `<div><span><b>${esc(r.항목)}</b><span class="tg ${r.표시 === '공개 조건' ? 'pub' : ''}">${esc(r.표시 || '')}</span>${r.설명 ? `<small>${esc(r.설명)}</small>` : ''}</span><span>${esc(r.기준 == null ? '-' : r.기준)}</span><span>${esc(r.값 == null ? '-' : r.값)}</span><span><span class="st ${rcls(r.결과)}">${esc(r.결과)}</span></span></div>`).join('')}</div>
+    <p class="mapnote">${esc(D.금융사심사.안내 || '')} '예시 기준'은 금융사 유형에 맞춰 넣은 값이라 실제 기준서를 받으면 바꿔야 해요.</p></div>`;
+}
+function lenderOwner() {       // 사장님 화면 4단계: 추천 조합에 들어간 상품의 금융사만 본다
+  const x = D.금융사심사; if (!x || !(x.조합상품 || []).length || tab === '확인시') return '';
+  return `<div class="rv" style="margin-top:6px;margin-bottom:14px"><b style="font-size:14px">금융사 기준으로 보면</b>${dot('가정', (x.안내 || '') + ' 추천 조합에 들어간 상품의 금융사만 봤어요')}
+    <div class="lp">${x.조합상품.map(p => `<div><span>${esc(p.상품명)}<small>${esc(p.금융사)}${p.이유 ? ' · ' + esc(p.이유) : ''}</small></span><span class="st ${p.판정 === '승인 가능성 높음' ? 'ok' : 'chk'}">${esc(p.판정)}</span></div>`).join('')}</div></div>`;
+}
+
 /* ---------- 심사 참고 화면 (핀다와 금융사 중 누가 쓰는지는 확인 중) ---------- */
 // 화면 구성만 다룬다. 숫자는 engine 결과(D), 의견·근거·확인할 것은 AI 판단 결과(ADV)를 그대로 보여 준다.
 const cut1 = s => { s = String(s || ''); const i = s.search(/[.!?](\s|$)/); return i < 0 || i + 1 >= s.length ? [s, ''] : [s.slice(0, i + 1), s.slice(i + 1).trim()]; };
@@ -874,6 +1161,7 @@ function staff() {
   const s = D.요약, g = D.진단, c = D.조합.기본 || D.조합.확인시, v = D.생존.기본, n = D.판정수;
   const o = (ADV && ADV.심사의견 && ADV.심사의견.의견) ? ADV.심사의견 : null;
   const rules = o ? (o.규칙 || []) : [];
+  const LD = LND && D.금융사심사 ? (D.금융사심사.금융사 || []).find(l => l.이름 === LND) || null : null;
   // 위험 신호: 배지로 모은다. [색, 이름, 설명]
   const risks = [];
   if (D.재검토) risks.push(['no', '출점 재검토 권고', '여유 현금 또는 희망자금 비율 미달 + 연체']);
@@ -898,7 +1186,9 @@ function staff() {
   return `<div class="kicker">심사 참고 화면${dot('', '대출 심사를 돕는 참고 화면이에요. 실제로 누가 쓰는지(핀다 또는 금융사)는 확인 중이에요')}</div>
   <h1>${esc(s.업종)} · ${esc(s.관심지역 || s.지역)} ${esc(s.희망용도 || '')}</h1>
   <p class="lead" style="font-size:14px">${esc(D.id)} · ${esc(s.지역)} · ${esc(s.회원구분)} · 신용점수 ${s.신용점수} · 업력 ${s.업력}개월 · 월 여유 현금 ${s.월여유현금.값 == null ? '확인 필요' : won(s.월여유현금.값)}${s.월여유현금.표시 ? '(' + esc(s.월여유현금.표시) + ')' : ''} · 서류 ${esc(s.서류)}</p>
-  ${o ? `<div class="vd"><div class="op ${vcls(o.의견)}"><small>AI 심사 의견</small>${esc(o.의견)}</div>
+  ${lenderSel()}
+  ${LD ? `<div class="vd"><div class="op ${vcls(LD.의견)}"><small>${esc(LD.이름)} 기준</small>${esc(LD.의견)}</div>
+    <div class="why">${esc(LD.한줄 || '')}<small>공개된 상품 조건과 예시 기준으로 코드가 판정 · ${LD.유형 ? esc(LD.유형) : ''}${LD.예시기준수 ? ' · 예시 기준 ' + LD.예시기준수 + '개 포함' : ''}</small></div></div>` : o ? `<div class="vd"><div class="op ${vcls(o.의견)}"><small>AI 심사 의견</small>${esc(o.의견)}</div>
     <div class="why">${esc(why)}<small>가장 중요한 이유 · 근거 ${o.근거.length}개 중 첫 번째${rules.length ? ` <span class="rn">${rules.map(esc).join(' · ')}</span>` : ''}</small></div></div>`
     : `<div class="vd"><div class="op chk"><small>AI 심사 의견</small>${AIWAIT ? '준비 중' : '없음'}</div><div class="why">${AIWAIT ? 'AI 의견을 만드는 중이에요. 숫자는 먼저 볼 수 있어요' : AIERR ? 'AI 의견을 받지 못했어요 (' + esc(AIERR) + ')' : 'AI 의견이 아직 없어요. 아래 숫자와 위험 신호로 판단해 주세요'}</div></div>`}
   <div class="human"><i></i><div>AI 의견은 참고예요. 최종 결정은 사람이 해요. <span>숫자는 코드가 계산했고, 문장은 숫자 검증을 통과한 것만 보여요</span></div></div>
@@ -910,8 +1200,10 @@ function staff() {
     ${card('상권 연 폐업률' + dot('', g ? g.연폐업률출처 : ''), g ? pct(g.연폐업률) : '-', g ? `${esc(g.상권명)} · 평균영업기간 ${g.평균영업기간}개월` : '상권 진단 없음')}
   </div>
   <div class="chips"><b>위험 신호 ${risks.length}개</b>${risks.map(([k, a, b]) => `<span class="st ${k}" title="${esc(b)}">${esc(a)}</span>`).join('') || '<span class="st ok">뚜렷한 위험 신호 없음</span>'}<span class="st chk" title="${esc(est.map(x => x[0]).join(', '))}">추정·가정 값 ${est.length}개</span></div>
+  ${D.대환 ? `<p class="one" style="margin-top:14px"><b>대환 시 월 상환 부담</b> ${D.대환.후 ? `${won(D.대환.전.월상환, 1)} → ${won(D.대환.후.월상환, 1)} (${signed(D.대환.월상환변화, 1)}) · 총이자+수수료 ${signed(D.대환.총비용변화 != null ? D.대환.총비용변화 : D.대환.총이자변화)} · ${esc(D.대환.상품.상품명)}` : esc(D.대환.한줄 || '')} <span class="st chk" style="padding:2px 8px">추정</span>${dot('추정', (D.대환.가정 || []).join(' · '))}</p>` : ''}
   ${risks.length ? `<details style="margin-top:8px"><summary>위험 신호 설명</summary><div class="dl">${risks.map(([k, a, b]) => `<div><span><span class="st ${k}">${esc(a)}</span></span><span style="font-weight:500">${esc(b)}</span></div>`).join('')}</div></details>` : ''}
-  ${o ? `<div class="cols" style="margin-top:30px">
+  ${LD ? lenderTable(LD) : ''}
+  ${o && !LD ? `<div class="cols" style="margin-top:30px">
     <div><div class="sh">근거 ${o.근거.length}개${rules.length ? `<span class="rn">${rules.map(esc).join(' · ')}</span>` : ''}</div>
       <ol class="pt">${o.근거.map((x, i) => { const [a, b] = cut1(x); return `<li><b>${i + 1}. ${esc(a)}</b>${b ? `<details><summary>자세히</summary><p>${esc(b)}</p></details>` : ''}</li>`; }).join('')}</ol></div>
     <div><div class="sh">사장님께 확인할 것 ${o.확인할것.length}개</div>
@@ -933,11 +1225,11 @@ function staff() {
 
 /* ---------- 그리기 ---------- */
 function render() {
-  const app = $('#app'), isStaff = view === 'staff';
+  const app = $('#app'), isStaff = view !== 'owner';
   $('#steps').style.display = isStaff ? 'none' : ''; $('#nav').style.display = isStaff ? 'none' : '';
   $('#steps').innerHTML = STEPS.map((n, i) => `<button data-step="${i + 1}" class="${i + 1 === step ? 'on' : i + 1 < step ? 'done' : ''}" aria-current="${i + 1 === step ? 'step' : 'false'}"><b>${i + 1}</b>${n}</button>`).join('');
-  const lv = D.실시간, liveBar = !lv ? '' : `<div class="live">${lv.직접입력 ? '직접 입력한 값으로 계산한 결과예요' : '예시를 바꿔서 다시 계산한 결과예요'} · 입력값은 저장하지 않아요${lv.가정으로채운값 && lv.가정으로채운값.length ? ' · 가정: ' + lv.가정으로채운값.map(esc).join(', ') : ''}${AIWAIT ? ' · <b>AI 해석 준비 중</b>' : ''}${lv.예시 ? ` · <button data-id="${esc(lv.예시)}">처음 예시로</button>` : ''}</div>`;
-  app.innerHTML = `<div class="page ${dir < 0 ? 'back' : ''}">${liveBar}${isStaff ? staff() : [p1, p2, p3, p4, p5, p6][step - 1]()}</div>`;
+  const lv = D.실시간, liveBar = !lv ? '' : `<div class="live">${lv.직접입력 ? '직접 입력한 값으로 계산한 결과예요' : '예시를 바꿔서 다시 계산한 결과예요'} · 입력값은 저장하지 않아요${lv.가정으로채운값 && lv.가정으로채운값.length ? ' · 기본값: ' + lv.가정으로채운값.map(esc).join(', ') : ''}${AIWAIT ? ' · <b>AI 해석 준비 중</b>' : ''}${lv.예시 ? ` · <button data-id="${esc(lv.예시)}">처음 예시로</button>` : ''}</div>`;
+  app.innerHTML = `<div class="page ${dir < 0 ? 'back' : ''}">${liveBar}${view === 'staff' ? staff() : view === 'after' ? after() : [p1, p2, p3, p4, p5, p6][step - 1]()}</div>`;
   $('#pv').disabled = step === 1; $('#nx').disabled = step === 6; $('#nx').textContent = step === 6 ? '끝' : `다음 · ${STEPS[step]}`;
   countUp(app); reveal(app);
   if (!isStaff && step === 6) drawQA();
@@ -951,6 +1243,7 @@ async function load(id) {
   try { const r = await fetch(`data/ai_${id}.json?t=${Date.now()}`); AI = r.ok ? await r.json() : null; } catch (e) { AI = null; }
   try { const r = await fetch(`data/advice_${id}.json?t=${Date.now()}`); ADV = r.ok ? await r.json() : null; } catch (e) { ADV = null; }
   try { const r = await fetch(`data/qa_${id}.json?t=${Date.now()}`); QAFIX[id] = r.ok ? (await r.json()).답 : []; } catch (e) { QAFIX[id] = []; }
+  DEMOMSG = ''; RVT = -1; RVS = {}; TXS = null; LND = null;
   tab = '기본'; pick = 0; selMk = null; AIWAIT = false; AIERR = null; ERR = null; ++calcSeq; history.replaceState(null, '', '#' + id); render();
 }
 document.addEventListener('click', e => {
@@ -958,6 +1251,17 @@ document.addEventListener('click', e => {
   if (d) { e.preventDefault(); e.stopPropagation(); const [m, s] = d.dataset.tip.split('|'); pop.innerHTML = `<b>${esc(m)}</b>${esc(s || '출처는 접힌 항목에서 볼 수 있어요')}`; const r = d.getBoundingClientRect(); pop.style.left = Math.max(12, Math.min(innerWidth - 332, r.left - 20)) + 'px'; pop.style.top = (r.bottom + 10) + 'px'; pop.classList.add('on'); return; }
   pop.classList.remove('on');
   const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.afset) { const k = AF ? AF.개월수 : 0;
+    const vals = t.dataset.afset === 'demo' ? (D.출점후 ? D.출점후.실제매출 : []) : AF.예상하한.map((lo, i) => Math.round((lo + AF.예상상한[i]) / 2 / 10) * 10);
+    $$('[data-af]').forEach((e, i) => { if (vals[i] != null) e.value = Math.round(vals[i]); });
+    if (t.dataset.afset === 'demo' && D.출점후 && AFRATE == null) { AF = D.출점후; render(); } else afCalc($$('[data-af]').map(x => +x.value || 0)); return; }
+  if (t.dataset.demo) { DEMOMSG = t.dataset.demo === 'refi' ? '핀다 대환 조회로 연결됩니다 (시연) · 아래 갈아타기 비교를 먼저 확인해 보세요' : '핀다 한도 조회로 연결됩니다 (시연)';
+    const m = $('#dmsg'); if (m) m.textContent = DEMOMSG; if (t.dataset.demo === 'refi') { X6 = 'refi'; x6Draw(); const o = $('#x6'); if (o) o.scrollIntoView({behavior: 'smooth', block: 'center'}); } return; }
+  if (t.dataset.lnd != null) { LND = t.dataset.lnd || null; const y = scrollY; dir = 1; render(); scrollTo({top: y}); return; }
+  if (t.dataset.x6) { X6 = t.dataset.x6; x6Draw(); return; }
+  if (t.dataset.rvt) { RVT = +t.dataset.rvt; x6Draw(); return; }
+  if (t.dataset.rvs) { const [a, b] = t.dataset.rvs.split(':'); RVS[a] = +b; x6Draw(); return; }
+  if (t.dataset.txs) { TXS = t.dataset.txs; x6Draw(); return; }
   if (t.dataset.q) return askQ(t.dataset.q);
   if (t.dataset.scroll) { const o = $('.opt-card'); if (o) o.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
   if (t.dataset.id) load(t.dataset.id);
@@ -985,5 +1289,9 @@ addEventListener('keydown', e => { if (view !== 'owner' || /INPUT|TEXTAREA|SELEC
   catch (err) { $('#app').innerHTML = '<h1>데이터를 불러오지 못했어요</h1><p class="lead">python engine/export.py 를 실행한 뒤 웹 서버로 열어 주세요.</p>'; }
 })();
 </script>
+<!-- 화면 개편(2026-12-03): 결과 첫 화면과 기능 화면은 아래 파일이 같은 이름의 함수를 다시 정의해 바꾼다. 계산 로직은 건드리지 않는다 -->
+<script src="ui/home.js"></script>
+<script src="ui/features.js"></script>
+<script src="ui/staff.js"></script>
 </body>
 </html>
