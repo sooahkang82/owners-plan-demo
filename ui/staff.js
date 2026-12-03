@@ -1,7 +1,8 @@
 /* 심사 참고 화면 (화면 구성만 다룬다)
    index.html 의 staff() 를 다시 정의한다. 숫자는 engine 결과(D), 의견·근거는 AI 판단 결과(ADV)를 그대로 보여 준다.
    여기서 새로 계산하는 것은 화면용 비율(예: 월 여유 현금 대비 %)뿐이다.
-   구성: 판정 카드 1개(판정 + 이유 한 줄 + 상환 어려움 가능성) → 지표 3개 → 판정 근거 최대 3줄. 나머지는 접어 둔다. */
+   구성: 판정 카드 1개(판정 + 이유 한 줄 + 상환 어려움 가능성) → 지표 3개 → 탭(걸린 항목 최대 3줄 · 확인할 것 3줄). 나머지는 접어 둔다.
+   넓은 화면에서는 한 화면 높이에 맞추고, 탭 안쪽만 스크롤한다(staff.css). */
 var SF = window.SF && window.SF.tab ? window.SF : {tab: 'why', id: null, note: ''};
 
 var SF_ICON = {
@@ -67,7 +68,7 @@ function sfReasons() {    // 첫 화면에 보이는 근거: 최대 3줄
   }
   const more = rows.length - 3;
   const sig = (LD || o) && risks.length ? `<p class="sf-sig"><i>함께 볼 신호</i>${risks.map(([a, b]) => `<span title="${esc(b)}">${esc(a)}</span>`).join('')}</p>` : '';
-  return `<section id="sf-why"><h3>${head}${more > 0 ? `<small>중요한 3개만 · 나머지 ${more}개는 전체 표에</small>` : ''}</h3><ul class="sf-rs">${rows.slice(0, 3).join('')}</ul>${sig}</section>`;
+  return `<section id="sf-why"><h3>${head}${more > 0 ? `<small>3개만 표시 · ${more}개 더 있음</small>` : ''}</h3><ul class="sf-rs">${rows.slice(0, 3).join('')}</ul>${sig}</section>`;
 }
 function sfTable(LD) {    // 금융사 기준 항목 전체 표
   const hold = LD.보류사유 || [], cond = LD.조건부사유 || [];
@@ -95,48 +96,49 @@ function sfDetail() {     // 자세히 보기: 첫 화면에서 뺀 숫자
   rows.push(['상권 연 폐업률' + (g ? dot('', g.연폐업률출처) : ''), g && sfNum(g.연폐업률) ? `<b>${pct(g.연폐업률)}</b> · ${esc(g.상권명)} · 평균 영업 ${g.평균영업기간}개월` : '상권 진단 없음']);
   if (R) { const ok = R.후 && R.전 && sfNum(R.월상환변화);
     rows.push(['대환 시 월 상환 변화' + dot('추정', (R.가정 || []).join(' · ')), ok ? `<b>${signed(R.월상환변화)}</b> · ${won(R.전.월상환)} → ${won(R.후.월상환)} · 추정` : esc(R.한줄 || '갈아탈 상품이 없어요')]); }
-  return `<details class="sf-more"><summary>자세히 보기<small>부족 자금 · 금리 범위 · 상권 · 대환 · 위험 신호 ${risks.length}개</small></summary>${sfKv(rows)}
+  return `<details class="sf-more"><summary>숫자 자세히<small>부족 자금 · 금리 범위 · 상권${risks.length ? ` · 위험 신호 ${risks.length}개` : ''}</small></summary>${sfKv(rows)}
     ${risks.length ? `<h4>위험 신호 ${risks.length}개</h4>${sfKv(risks.map(([a, b]) => [esc(a), esc(b)]))}` : ''}</details>`;
 }
-function sfPanelWhy() {
+function sfPanelWhy() {   // 왼쪽: 걸린 항목(최대 3) · 오른쪽: 확인할 것(최대 3) · 아래: 접힌 항목
   const o = sfOpinion(), LD = sfLender(), x = D.금융사심사, todo = todoItems();
   const cks = (o ? (o.확인할것 || []) : []).map(t => String(t).replace(/\s*AI 의견은 참고이고 최종 결정은 사람이 해요\.?/, '').trim()).filter(Boolean);
   const ck = ([a, b]) => `<li><label><input type="checkbox"><span>${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</span></label></li>`;
-  const main = cks.length ? cks.map(sfCut) : todo.slice(0, 3), rest = cks.length ? todo : todo.slice(3);
+  const ck1 = ([a, b]) => `<li><label title="${esc(b || '')}"><input type="checkbox"><span>${esc(a)}</span></label></li>`;      // 첫 화면: 한 줄만 (나머지 설명은 마우스를 올리면 보임)
+  const all = cks.length ? cks.map(sfCut).concat(todo) : todo, rest = all.slice(3);
   let fold = '';
   if (LD) {
-    const ok = LD.항목.filter(r => r.결과 === '충족');
-    fold = `${ok.length ? `<details class="sf-more"><summary>충족 항목 ${ok.length}개 보기</summary><ul class="sf-okl">${ok.map(r => `<li><span class="sf-ic ok">${SF_ICON.ok}</span><b>${esc(r.항목)}</b><span>${esc(r.값 == null ? '-' : r.값)}</span></li>`).join('')}</ul></details>` : ''}
-      <details class="sf-more"><summary>전체 표 보기<small>기준 항목 ${LD.항목.length}개${LD.예시기준수 ? ' · 예시 기준 ' + LD.예시기준수 + '개 포함' : ''}</small></summary>${sfTable(LD)}
+    fold = `<details class="sf-more"><summary>전체 표<small>기준 항목 ${LD.항목.length}개${LD.예시기준수 ? ' · 예시 기준 ' + LD.예시기준수 + '개' : ''}</small></summary>${sfTable(LD)}
         <p class="sf-fine">${esc(x.안내 || '')} ‘예시 기준’은 금융사 유형에 맞춰 넣은 값이라 실제 기준서를 받으면 바꿔야 해요.</p></details>`;
   } else if (x && (x.금융사 || []).length) {
-    fold = `<details class="sf-more"><summary>금융사별 의견 ${x.금융사.length}곳 보기</summary><div class="sf-lall">${x.금융사.map(l => `<button type="button" data-lnd="${esc(l.이름)}"><b>${esc(l.이름)}</b><em>${esc(l.의견)}</em><span>${esc(sfLine(l))}</span></button>`).join('')}</div></details>`;
+    fold = `<details class="sf-more"><summary>금융사별 의견 ${x.금융사.length}곳</summary><div class="sf-lall">${x.금융사.map(l => `<button type="button" data-lnd="${esc(l.이름)}"><b>${esc(l.이름)}</b><em>${esc(l.의견)}</em><span>${esc(sfLine(l))}</span></button>`).join('')}</div></details>`;
   }
-  return sfWord(`${sfReasons()}${fold}
-    <section class="sf-sec"><h3>확인할 것</h3><ul class="sf-ck">${main.map(ck).join('')}</ul>
-      ${rest.length ? `<details class="sf-in"><summary>그 밖에 ${rest.length}개</summary><ul class="sf-ck">${rest.map(ck).join('')}</ul></details>` : ''}</section>
-    ${sfDetail()}`);
+  return sfWord(`<div class="sf-2">${sfReasons()}
+    <section id="sf-todo"><h3>확인할 것</h3><ul class="sf-ck one">${all.slice(0, 3).map(ck1).join('') || '<li class="sf-empty">없어요</li>'}</ul></section></div>
+    <div class="sf-folds">${fold}
+    ${rest.length ? `<details class="sf-more"><summary>확인할 것 ${rest.length}개 더</summary><ul class="sf-ck">${rest.map(ck).join('')}</ul></details>` : ''}
+    ${sfDetail()}</div>`);
 }
 
 /* ---------- 탭 2: AI 해석·출처 ---------- */
-function sfPanelAi() {
+function sfPanelAi() {    // 왼쪽: AI 의견 · 오른쪽: 대출 조합 · 아래: 접힌 항목
   const o = sfOpinion(), c = sfCombo(), a = (ADV && ADV.자격해석) || [], rules = D.규칙 || [], est = sfEst();
   const rec = ADV && ADV.선택지추천 && ADV.선택지추천.추천 ? ADV.선택지추천 : null;
   const rn = r => `<span class="rn">${esc(r)}</span>`;
   const op = o ? `<section><h3>AI 심사 의견 · ${esc(o.의견)}${(o.규칙 || []).map(rn).join('')}</h3>
       <ol class="sf-ol">${o.근거.map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>`
     : `<section><h3>AI 심사 의견</h3><p class="sf-empty">${AIWAIT ? 'AI 의견을 만드는 중이에요. 숫자는 먼저 볼 수 있어요.' : AIERR ? 'AI 의견을 받지 못했어요 (' + esc(AIERR) + ')' : 'AI 의견이 아직 없어요.'}</p></section>`;
-  const el = a.length ? `<section class="sf-sec"><h3>AI 자격 해석 ${a.length}건${rn('R7-1')}</h3>
-      <div class="sf-rows">${a.map(q => { const [r1, r2] = sfCut(q.이유); return `<div><span><b>${esc(q.상품명)}</b><em>${esc(r1)}</em><details class="sf-in"><summary>인용·자세히</summary><p>${esc(q.상품코드)} · “${esc(q.인용)}”</p>${r2 ? `<p>${esc(r2)}</p>` : ''}${q.법령 ? `<p>${esc(q.법령.법령명)} ${esc(q.법령.조문번호)} · “${esc(q.법령.인용문)}”</p>` : ''}</details></span><span>${esc(q.AI판정)}</span></div>`; }).join('')}</div></section>` : '';
-  const cb = `<section class="sf-sec"><h3>대출 조합${c ? ' ' + won(c.금액) : ''}${D.참고용 ? '<span class="sf-tg">참고용</span>' : ''}</h3>${c ? `
+  const why = c && c.선택 && c.선택.이유 ? `<details class="sf-in"><summary>왜 이 조합인가요</summary><p>${esc(c.선택.이유)}</p></details>` : '';
+  const rc = c && rec ? `<details class="sf-in"><summary>사장님에게 보인 추천: ${esc(rec.추천)}${rn('R8-1 · R8-2')}</summary><ul class="sf-ul">${(rec.이유 || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : '';
+  const cb = `<section id="sf-combo"><h3>대출 조합${c ? ' ' + won(c.금액) : ''}${D.참고용 ? '<span class="sf-tg">참고용</span>' : ''}</h3>${c ? `
       <div class="sf-rows">${c.rows.map(r => `<div><span><b>${esc(r.상품명)}</b><small>${esc(r.금융사)} · ${esc(r.상환방식)} · ${r.기간}개월 · 연 ${r.최저금리}~${r.최고금리}% · ${esc(r.상태)}</small></span><span>${won(r.금액)}</span></div>`).join('')}
-        <div class="sum"><span>총이자${c.보증료 > 0.5 ? ' + 보증료' : ''}</span><span>${won(c.총이자)}${c.보증료 > 0.5 ? ' + ' + won(c.보증료) : ''}</span></div></div>
-      ${c.선택 && c.선택.이유 ? `<details class="sf-in"><summary>왜 이 조합인가요</summary><p>${esc(c.선택.이유)}</p></details>` : ''}
-      ${rec ? `<details class="sf-in"><summary>사장님에게 보인 선택지 추천: ${esc(rec.추천)}${rn('R8-1 · R8-2')}</summary><ul class="sf-ul">${(rec.이유 || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}` : '<p class="sf-empty">조합할 상품이 없어요.</p>'}</section>`;
-  return sfWord(`${op}${el}${cb}
+        <div class="sum"><span>총이자${c.보증료 > 0.5 ? ' + 보증료' : ''}</span><span>${won(c.총이자)}${c.보증료 > 0.5 ? ' + ' + won(c.보증료) : ''}</span></div></div>${why}${rc}` : '<p class="sf-empty">조합할 상품이 없어요.</p>'}</section>`;
+  const el = a.length ? `<details class="sf-more"><summary>AI 자격 해석 ${a.length}건${rn('R7-1')}</summary>
+      <div class="sf-rows">${a.map(q => { const [r1, r2] = sfCut(q.이유); return `<div><span><b>${esc(q.상품명)}</b><em>${esc(r1)}</em><details class="sf-in"><summary>인용·자세히</summary><p>${esc(q.상품코드)} · “${esc(q.인용)}”</p>${r2 ? `<p>${esc(r2)}</p>` : ''}${q.법령 ? `<p>${esc(q.법령.법령명)} ${esc(q.법령.조문번호)} · “${esc(q.법령.인용문)}”</p>` : ''}</details></span><span>${esc(q.AI판정)}</span></div>`; }).join('')}</div></details>` : '';
+  return sfWord(`<div class="sf-2 wide">${op}${cb}</div>
+    <div class="sf-folds">${el}
     <details class="sf-more"><summary>적용 규칙 ${rules.length}개</summary>${sfKv(rules.map(r => [`<span class="rn">${esc(r.번호)}</span>`, esc(r.내용)]))}</details>
     <details class="sf-more"><summary>가정 값 ${est.length}개</summary>${sfKv(est.map(([k, t]) => [esc(k), esc(t)]))}
-      ${D.대환 && (D.대환.가정 || []).length ? `<h4>대환 계산에 쓴 가정</h4><ul class="sf-ul">${D.대환.가정.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</details>`);
+      ${D.대환 && (D.대환.가정 || []).length ? `<h4>대환 계산에 쓴 가정</h4><ul class="sf-ul">${D.대환.가정.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</details></div>`);
 }
 var sfPanel = () => (SF.tab === 'ai' ? sfPanelAi : sfPanelWhy)();
 var sfTabBar = () => [['why', '판정 근거'], ['ai', 'AI 해석·출처']].map(([k, l]) => `<button type="button" role="tab" data-stab="${k}" aria-selected="${SF.tab === k}">${l}</button>`).join('');
@@ -173,8 +175,7 @@ function staff() {
   return sfWord(`<div class="sf v-${vk}">
   <div class="sf-top">
     <div><h1 class="sf-h">심사 참고 화면</h1>
-      <p class="sf-meta">${esc(s.업종)} · ${esc(s.관심지역 || s.지역)} ${esc(s.희망용도 || '')} · ${esc(D.id)} · 신용점수 ${s.신용점수} · 업력 ${s.업력}개월</p>
-      <p class="sf-human">AI 의견은 참고예요. 최종 결정은 사람이 해요.</p></div>
+      <p class="sf-meta">${esc(s.업종)} · ${esc(s.관심지역 || s.지역)} ${esc(s.희망용도 || '')} · ${esc(D.id)} · 신용점수 ${s.신용점수} · 업력 ${s.업력}개월</p></div>
     ${hasL ? `<label class="sf-sel"><span>기준</span><select id="sf-lnd" aria-label="금융사 기준으로 보기"><option value="">전체 (AI 의견)</option>${x.금융사.map(l => `<option value="${esc(l.이름)}"${LND === l.이름 ? ' selected' : ''}>${esc(l.이름)} · ${esc(l.의견)}</option>`).join('')}</select></label>` : ''}
   </div>
   <div class="sf-vd" id="sf-vd">
@@ -188,10 +189,10 @@ function staff() {
     <div class="sf-panel" role="tabpanel" id="sf-panel">${sfPanel()}</div>
   </div>
   <div class="sf-act">
-    <button type="button" class="pri" data-sdemo="확인 요청">확인 요청 보내기 (시연)</button>
-    <button type="button" data-sdemo="심사 메모">심사 메모 남기기 (시연)</button>
-    <span class="sf-note" id="sf-note" role="status">${esc(SF.note)}</span></div>
-  <p class="sf-foot">판단 참고용이며, 최종 대출 결정은 금융사 심사로 이루어집니다 · 기준일 ${esc(D.기준일 || '')} · 모두 가상 데이터</p>
+    <button type="button" class="pri" data-sdemo="확인 요청">확인 요청 (시연)</button>
+    <button type="button" data-sdemo="심사 메모">메모 남기기 (시연)</button>
+    <span class="sf-note" id="sf-note" role="status">${esc(SF.note)}</span>
+    <p class="sf-foot">판단 참고용이며, 최종 대출 결정은 금융사 심사로 이루어집니다 · 기준일 ${esc(D.기준일 || '')} · 가상 데이터</p></div>
   </div>`);
 }
 
@@ -206,7 +207,7 @@ if (!window.__sfBound2) { window.__sfBound2 = true;
     }
     if (t.dataset.lnd != null) SF.tab = 'why';      // 금융사별 의견 목록에서 고르면 판정 근거부터 (다시 그리기는 index.html 이 한다)
     if (t.dataset.sdemo) {
-      SF.note = `시연 화면이라 실제로 보내지 않아요 (${t.dataset.sdemo})`;
+      SF.note = `시연이라 실제로 보내지 않아요 (${t.dataset.sdemo})`;
       const n = document.getElementById('sf-note'); if (n) n.textContent = SF.note;
     }
   }, true);

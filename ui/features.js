@@ -35,7 +35,7 @@ function fxIcon(k) {                        // 상태 아이콘: good 초록 체
   return `<i class="fx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg></i>`;
 }
 function fxAns(label, big, sub, tag) {      // 맨 위 답: 작은 제목 + 큰 한 줄(숫자는 <em>) + 설명 한 줄
-  return `<div class="fx-ans">${fxIcon(FXK)}<div class="t"><span class="lb">${label}</span><strong>${big}</strong>${sub || tag ? `<p>${sub || ''}${tag ? `<span class="fx-tag">${tag}</span>` : ''}</p>` : ''}</div></div>`;
+  return `<div class="fx-ans">${fxIcon(FXK)}<div class="t">${label ? `<span class="lb">${label}</span>` : ''}<strong>${big}</strong>${sub || tag ? `<p>${sub || ''}${tag ? `<span class="fx-tag">${tag}</span>` : ''}</p>` : ''}</div></div>`;
 }
 var FXK = 'warn';
 function fxWrap(cls, kind, html, id) { return `<div ${id ? `id="${id}" ` : ''}class="fx ${cls}" data-k="${kind}">${html}</div>`; }
@@ -47,6 +47,10 @@ function fxMore(k, html) {                  // 나머지는 모두 여기로. �
   const key = ((D && D.id) || '') + k;
   return `<details class="fx-more" data-fxm="${esc(key)}"${FXOPEN[key] ? ' open' : ''}><summary>자세히 보기</summary><div class="fx-mb">${html}</div></details>`;
 }
+function fxFoot(acts, more, end) {          // 맨 아래 한 줄: 버튼 하나 + 자세히 보기 (열면 아래로 펼쳐진다)
+  return `<div class="fx-foot"><div class="fx-acts">${acts}</div>${end || ''}${more}</div>`;
+}
+function fxSrc(list, key) { return (list || []).find(t => typeof t === 'string' && t.indexOf(key) === 0) || ''; }
 function fxSec(title, html) { return html ? `<div class="fx-sec"><h4>${title}</h4>${html}</div>` : ''; }
 function fxDemoNote(k) { return `<span class="fx-demo" id="fxd-${k}" role="status">${FXDEMO[k] === (D && D.id) ? '시연 화면이라 실제로 연결되지 않아요' : ''}</span>`; }
 
@@ -63,17 +67,17 @@ function revBody() {
   const live = r.레버.filter(l => !l.해당없음 && l.단계 && l.단계.length);
   let top = null;
   if (!flat) live.forEach(l => { const b = bestOf(l); if (b.차이 >= eps && !b.안전기준초과 && (!top || b.생존확률 > top[1].생존확률)) top = [l, b]; });
-  const hi = live.length ? Math.max(...live.map(l => bestOf(l).생존확률)) : r.기준;
   FXK = top ? fxLevel(top[1].생존확률, goals) : fxLevel(r.기준, goals) === 'good' ? 'good' : 'warn';
-  const ans = top ? fxAns('버틸 가능성 올리기', `버틸 가능성 <em>${pct(r.기준, 0)} → ${pct(top[1].생존확률, 0)}</em>`, `가장 효과 큰 방법: ${esc(top[0].이름)} · ${esc(top[1].변경)}`)
-    : fxAns('버틸 가능성 올리기', `바꿔도 거의 그대로 · 지금 <em>${pct(r.기준, 0)}</em>`, esc(r.안내 || '대출 조건을 바꿔도 거의 그대로예요'));
+  const src = fxSrc(r.출처, '생존 확률'), srcDot = src ? dot('가정', src) : '';
+  const ans = top ? fxAns('', `버틸 가능성 <em>${pct(r.기준, 0)} → ${pct(top[1].생존확률, 0)}</em>${srcDot}`, `${esc(top[0].이름)} · ${esc(top[1].변경)}`)
+    : fxAns('', `바꿔도 거의 그대로 · 지금 <em>${pct(r.기준, 0)}</em>${srcDot}`, esc(r.안내 || '대출 조건을 바꿔도 거의 그대로예요'));
   const lines = goals.map(g => `<em style="left:${g * 100}%"></em>`).join('');
   const bar = (key, p, cls) => `<span class="bar">${lines}<i class="${cls}" ${fxGrow(key, (p * 100) + '%')}></i></span>`;
   const sel = (l, li) => RVS[li] != null && l.단계[RVS[li]] ? l.단계[RVS[li]] : bestOf(l);
   const rows = r.레버.map((l, li) => {
     if (l.해당없음 || !l.단계 || !l.단계.length) return `<div class="fx-row na"><span class="nm">${esc(l.이름)}</span><span class="bar"></span><span class="val">해당 없음</span></div>`;
     const s = sel(l, li), isTop = top && top[0] === l && s === top[1];
-    return `<div class="fx-row${isTop ? ' best' : ''}"><span class="nm">${esc(l.이름)}<small>${esc(s.변경)}</small></span>${bar('rv' + li, s.생존확률, isTop ? 'a' : 'd')}<span class="val">${fxP1(s.생존확률)}</span></div>`;
+    return `<div class="fx-row${isTop ? ' best' : ''}"><span class="nm"><b>${esc(l.이름)}</b><small>${esc(s.변경)}</small></span>${bar('rv' + li, s.생존확률, isTop ? 'a' : 'd')}<span class="val">${fxP1(s.생존확률)}</span></div>`;
   }).join('');
   const chart = `<div class="fx-card fx-viz fx-rv">
     <div class="fx-row ax"><span class="nm"></span><span class="bar">${goals.map((g, i) => `<b class="${i === 0 && goals.length > 1 ? 'l' : i === goals.length - 1 && goals.length > 1 ? 'r' : ''}" style="left:${g * 100}%">목표 ${Math.round(g * 100)}%</b>`).join('')}</span><span class="val"></span></div>
@@ -87,10 +91,9 @@ function revBody() {
     return t.length ? `<p class="fx-gl"><b>${G} 목표</b></p>${fxList(t)}` : ''; }).join('');
   fxAnim();
   return fxWrap('fx-rev', FXK, `${ans}
-    ${fxKf([['지금', pct(r.기준, 0)], ['바꾼 뒤 최대', pct(hi, 0)], goals.length ? ['목표', goals.map(g => Math.round(g * 100) + '%').join('·')] : null])}
     ${chart}
-    ${fxMore('rev', fxSec('단계별로 바꿔 보기', steps) + fxSec('목표별로 보기', perGoal) + fxSec('가정', (flat && whyFlat ? `<p class="fx-note">${esc(fxEasy(whyFlat))}</p>` : '') + fxList(r.가정)))}
-    <div class="fx-acts">${flat ? '<button type="button" class="fx-btn" data-step="2">다른 상권 보기</button>' : '<button type="button" class="fx-btn" data-fxgo="try">직접 바꿔 보기</button>'}</div>`);
+    ${fxFoot(flat ? '<button type="button" class="fx-btn" data-step="2">다른 상권 보기</button>' : '<button type="button" class="fx-btn" data-fxgo="try">직접 바꿔 보기</button>',
+      fxMore('rev', fxSec('단계별로 바꿔 보기', steps) + fxSec('목표별로 보기', perGoal) + fxSec('가정', (flat && whyFlat ? `<p class="fx-note">${esc(fxEasy(whyFlat))}</p>` : '') + fxList(r.가정))))}`);
 }
 
 /* ---------- 2. 세금 비교 (세후·세전 확률은 이 화면 어디에도 내지 않는다) ---------- */
@@ -108,13 +111,12 @@ function taxBody() {
   const minus = v => v > FXTH.금액없음 ? '−' + won(v) : won(0);
   const j = x.감면판정, law = j && j.법령, cons = x.보수적추정 || x.표시;
   FXK = best ? 'good' : 'warn';
-  const ans = best ? fxAns('세금 비교', `가장 유리한 방식: ${esc(nm(best)[0])} · 연 <em>${won(best.세금합계)}</em>쯤`, `${esc(nm(best)[1])} · 월 ${won(best.월세금)}꼴`, cons ? '일부 공제 미반영, 보수적 추정' : '추정')
-    : fxAns('세금 비교', '가능한 방식이 없어 참고용이에요', '', '추정');
-  const cards = `<div class="fx-txg">${sorted.map(s => { const n = nm(s), na = s.상태 !== '가능', b = s.이름 === low;
-    return `<div class="fx-tx${na ? ' na' : ''}${b ? ' best' : ''}"><span class="t"><b>${esc(n[0])}</b><small>${esc(n[1])}</small></span>
-      <span class="amt"><small>연</small> ${won(s.세금합계)}</span>
-      <span class="bar"><i ${fxGrow('tx' + s.이름, (s.세금합계 / mx * 100) + '%')}></i></span>
-      <span class="why">${b ? '가장 유리' : na ? esc(safe(why(s)) || '참고용') : '&nbsp;'}</span></div>`; }).join('')}</div>`;
+  const ans = best ? fxAns('', `${esc(nm(best)[0])}가 유리 · 연 <em>${won(best.세금합계)}</em>쯤`, `${esc(nm(best)[1])} · 월 ${won(best.월세금)}꼴`, cons ? '일부 공제 미반영, 보수적 추정' : '추정')
+    : fxAns('', '가능한 방식이 없어 참고용이에요', '', '추정');
+  const cards = `<div class="fx-card fx-viz fx-txr">${sorted.map(s => { const n = nm(s), na = s.상태 !== '가능', b = s.이름 === low;
+    return `<div class="fx-row${na ? ' na' : ''}${b ? ' best' : ''}"><span class="nm"><b>${esc(n[0])}</b><small>${esc(n[1])}</small></span>
+      <span class="bar"><i class="${b ? 'a' : 'g'}" ${fxGrow('tx' + s.이름, (s.세금합계 / mx * 100) + '%')}></i></span>
+      <span class="val"><b>연 ${won(s.세금합계)}</b><small>${b ? '가장 유리' : na ? esc(safe(why(s)) || '참고용') : ''}</small></span></div>`; }).join('')}</div>`;
   const rowsDef = [['부가가치세', s => won(s.부가세)], ['의제매입세액공제 (재료 매입분)', s => s.의제매입세액공제 != null ? minus(s.의제매입세액공제) : '–'],
     ['신용카드 발행세액공제', s => s.카드발행세액공제 != null ? minus(s.카드발행세액공제) : '–'], ['종합소득세 + 지방소득세', s => won(s.소득세합계)],
     ['창업 세액감면 반영', s => s.감면세액 != null ? minus(s.감면세액) : '–'], ['감가상각비 (경비 인정)', s => s.감가상각비 != null ? won(s.감가상각비) : '–'], ['한 해 세금', s => won(s.세금합계)]];
@@ -129,9 +131,9 @@ function taxBody() {
   fxAnim();
   return fxWrap('fx-tax', FXK, `${ans}
     ${cards}
-    ${fxMore('tax', fxSec('세금 내역', table + reasons.map(t => `<p class="fx-note">${esc(t)}</p>`).join('')) + fxSec('창업 세액감면', verdict) + fxSec('가정', assume)
-      + `<p class="fx-note">${esc(safe(x.최종판단) || '실제 세액은 세무 전문가 확인이 필요해요')}</p>`)}
-    <div class="fx-acts"><button type="button" class="fx-btn" data-fxdemo="tax">세무사 확인 요청 (시연)</button>${fxDemoNote('tax')}</div>`);
+    ${fxFoot(`<button type="button" class="fx-btn" data-fxdemo="tax">세무사 확인 요청 (시연)</button>${fxDemoNote('tax')}`,
+      fxMore('tax', fxSec('세금 내역', table + reasons.map(t => `<p class="fx-note">${esc(t)}</p>`).join('')) + fxSec('창업 세액감면', verdict) + fxSec('가정', assume)
+      + `<p class="fx-note">${esc(safe(x.최종판단) || '실제 세액은 세무 전문가 확인이 필요해요')}</p>`))}`);
 }
 
 /* ---------- 3. 대출 갈아타기 ---------- */
@@ -145,7 +147,7 @@ function refiBlock() {
   const r = D.대환; if (!r) return '';
   const p = r.상품, good = r.판정 === '유리';
   FXK = good ? 'good' : 'warn';
-  if (!(p && r.후)) return fxWrap('fx-refi', 'warn', fxAns('대출 갈아타기', esc(r.한줄 || '갈아탈 상품이 없어요'), `기존 대출 ${won(r.잔액)}`, '추정'), 'refi');
+  if (!(p && r.후)) return fxWrap('fx-refi', 'warn', fxAns('', esc(r.한줄 || '갈아탈 상품이 없어요'), `기존 대출 ${won(r.잔액)}`, '추정'), 'refi');
   const mx = Math.max(r.전.월상환, r.후.월상환, 1), amt = won(Math.abs(r.총비용변화));
   const sign = (v, d) => (v > 0 ? '+' : v < 0 ? '−' : '') + fxWon(Math.abs(v), d);
   const dp = r.생존_전 != null && r.생존_후 != null;
@@ -158,21 +160,21 @@ function refiBlock() {
     dp ? ['버틸 가능성', pct(r.생존_전), pct(r.생존_후), ''] : null].filter(Boolean);
   const table = `<div class="fx-tbw"><table class="fx-tb"><thead><tr><th></th><th>지금 대출</th><th>갈아탄 뒤</th><th>차이</th></tr></thead>
     <tbody>${rows.map(([k, a, b, c]) => `<tr><td>${k}</td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>`;
-  const notes = [r.못갈아탄잔액 > 0 ? `한도 때문에 ${won(r.못갈아탄잔액)}은 그대로예요` : '', r.기존금리표시 === '사장님 입력' ? '금리는 사장님이 넣은 값이에요' : '기존 금리와 남은 기간은 추정이에요',
+  const notes = [`기존 대출 잔액 ${won(r.잔액)}`, r.못갈아탄잔액 > 0 ? `한도 때문에 ${won(r.못갈아탄잔액)}은 그대로예요` : '', r.기존금리표시 === '사장님 입력' ? '금리는 사장님이 넣은 값이에요' : '기존 금리와 남은 기간은 추정이에요',
     `갈아타기용 상품은 ${p.후보수}개예요${p.상태 ? ' (' + esc(p.상태) + ')' : ''}`].filter(Boolean);
   fxAnim();
-  return fxWrap('fx-refi', FXK, `${fxAns('대출 갈아타기', good ? `총이자 <em>${amt}</em> 절약` : `갈아타면 총비용 <em>${amt}</em> 늘어요`, `중도상환수수료 ${won(r.중도상환수수료)}(추정) 반영`)}
-    ${fxKf([['기존 대출', won(r.잔액)], ['갈아탈 상품', esc(p.상품명)], ['월 상환액 변화', sign(r.월상환변화, 1)]])}
-    <div class="fx-card fx-viz fx-pair"><div class="fx-vh"><b>월 상환액</b></div>
+  const src = (r.가정 || [])[0];
+  return fxWrap('fx-refi', FXK, `${fxAns('', (good ? `총이자 <em>${amt}</em> 절약` : `갈아타면 총비용 <em>${amt}</em> 늘어요`) + (src ? dot('추정', src) : ''), `${esc(p.상품명)} · 중도상환수수료 ${won(r.중도상환수수료)}(추정) 반영`)}
+    <div class="fx-card fx-viz fx-pair"><div class="fx-vh"><b>월 상환액</b><span class="fx-chg">${sign(r.월상환변화, 1)}</span></div>
       <div class="fx-row now"><span class="nm">지금</span><span class="bar"><i class="g" ${fxGrow('rf0', (r.전.월상환 / mx * 100) + '%')}></i></span><span class="val">${fxWon(r.전.월상환, 1)}</span></div>
       <div class="fx-row best"><span class="nm">갈아탄 뒤</span><span class="bar"><i class="a" ${fxGrow('rf1', (r.후.월상환 / mx * 100) + '%')}></i></span><span class="val">${fxWon(r.후.월상환, 1)}</span></div></div>
-    ${fxMore('refi', fxSec('비교표', table) + fxSec('참고', `<p class="fx-note">${esc(p.상품명)} · ${esc(p.금융사)}</p>` + fxList(notes)) + fxSec('가정', fxList(r.가정)))}
-    <div class="fx-acts"><button type="button" class="fx-btn" data-fxdemo="refi">대출 갈아타기</button>${fxDemoNote('refi')}</div>`, 'refi');
+    ${fxFoot(`<button type="button" class="fx-btn" data-fxdemo="refi">대출 갈아타기</button>${fxDemoNote('refi')}`,
+      fxMore('refi', fxSec('비교표', table) + fxSec('참고', `<p class="fx-note">${esc(p.상품명)} · ${esc(p.금융사)}</p>` + fxList(notes)) + fxSec('가정', fxList(r.가정))))}`, 'refi');
 }
 
 /* ---------- 4. 출점 후 관리 ---------- */
 var FXCW = 700, FXG = null, FXDRAG = null, FXSEQ = 0, FXLAST = 0;
-const FXHINT = '점을 위아래로 끌면 다시 계산해요';
+const FXHINT = '점을 끌어 매출을 바꿔 보세요';
 function fxVals() { const e = $$('[data-af]'); return e.length ? e.map(x => +x.value || 0) : (AF ? AF.실제매출.slice() : []); }
 function afChart(a, vals) {
   vals = vals || a.실제매출;
@@ -219,18 +221,19 @@ function afterBody() {                      // 맨 위 답: 지금 버틸 가능
   const a = AF; if (!a) return '';
   const [kind, word] = fxAfterState(a); FXK = kind;
   const why = a.위험이유 || String(a.한줄 || '').split(': ').slice(1).join(': ') || (kind === 'good' ? '계획 범위 안이에요' : '');
-  return fxAns(`개점 ${a.개월수}개월 점검`, `지금 버틸 가능성 <em id="afnow">${pct(a.지금생존확률, 0)}</em> · ${word}`, esc(why));
+  const s = (D && D.요약) || {};
+  return fxAns(`${esc(s.관심지역 || s.지역 || '')} ${esc(s.업종 || '')} · 개점 ${a.개월수}개월`, `버틸 가능성 <em>${pct(a.처음생존확률, 0)} → <span id="afnow">${pct(a.지금생존확률, 0)}</span></em> · ${word}`, esc(why));
 }
-function fxAfterKf() {                      // 핵심 숫자 3개
+function fxAfterKf() {                      // 자세히 보기 안의 숫자 두 개
   const a = AF; if (!a) return '';
   const bal = a.실제잔고 || [], last = bal.length ? bal[bal.length - 1] : null;
   const avg = a.실제매출.length ? a.실제매출.reduce((x, y) => x + y, 0) / a.실제매출.length : null;
-  return fxKf([['처음 계산', pct(a.처음생존확률, 0)], avg != null ? ['월평균 매출', won(avg)] : null, last != null ? ['지금 잔고 (계산값)', won(last)] : null]);
+  return fxKf([avg != null ? ['월평균 매출', won(avg)] : null, last != null ? ['지금 잔고 (계산값)', won(last)] : null]);
 }
 function fxAfterRest() {                    // 갈아타기 제안 한 줄
   const a = AF; if (!a) return '';
   const g = a.대환; if (!g) return '';
-  return `<p class="fx-line"><span>${g.총비용변화 != null ? fxRefiLine(g.총비용변화).replace(/^총이자/, '갈아타면 총이자') : esc(g.한줄 || '')} (추정)</span>${D.대환 ? '<button type="button" class="fx-link" data-fxgo="refi">대출 갈아타기 보기</button>' : ''}</p>`;
+  return `<p class="fx-line"><b>대출 갈아타기</b><span>${g.총비용변화 != null ? fxRefiLine(g.총비용변화).replace(/^총이자/, '갈아타면 총이자') : esc(g.한줄 || '')} (추정)</span>${D.대환 ? '<button type="button" class="fx-link" data-fxgo="refi">보기</button>' : ''}</p>`;
 }
 function fxAfterHow() { const a = AF; return a ? fxSec('이렇게 계산했어요', fxList((a.문장 || []).slice(1))) + fxSec('가정', fxList(a.가정)) : ''; }
 function fxAfterFill() {
@@ -245,22 +248,20 @@ function after() {
   if (!AF) return `<div class="kicker">출점 후 관리</div><h1>매물이 정해지면<br>볼 수 있어요</h1><p class="lead">출점 계획이 계산된 뒤에 쓸 수 있어요.</p>`;
   requestAnimationFrame(() => { fxChartDraw(AF.실제매출); fxAnim(); });
   const rate = AF.기존대출금리 != null ? AF.기존대출금리 : (D.대환 ? D.대환.전.금리 : null);
+  const rateBox = D.대환 && API && rate != null ? `<span class="fx-ratew"><b>기존 대출 금리</b><span class="fx-rate"><input id="afrate" type="number" min="0.1" max="30" step="0.1" inputmode="decimal" aria-label="기존 대출 금리 (%)" value="${rate.toFixed(2).replace(/\.?0+$/, '')}"><em>%</em></span>
+        <small id="afratetag">${AF.기존대출금리_입력 ? '직접 넣은 금리' : '평균 금리로 추정'}</small></span>` : '';
   const inputs = `<div class="fx-sec"><h4>매출 직접 입력 (만 원)</h4>
       <div class="af-in fx-in">${AF.실제매출.map((v, i) => `<div><label>${i + 1}개월</label><input data-af="${i}" type="number" min="0" inputmode="decimal" aria-label="${i + 1}개월 실제 매출 (만 원)" value="${Math.round(v)}" class="${v < AF.예상하한[i] ? 'low' : ''}" ${API ? '' : 'disabled'}></div>`).join('')}</div>
-      <div class="af-tools fx-tools">${D.대환 && API && rate != null ? `<span class="fx-ratew"><b>기존 대출 금리</b><span class="fx-rate"><input id="afrate" type="number" min="0.1" max="30" step="0.1" inputmode="decimal" aria-label="기존 대출 금리 (%)" value="${rate.toFixed(2).replace(/\.?0+$/, '')}"><em>%</em></span>
-        <small id="afratetag">${AF.기존대출금리_입력 ? '직접 넣은 금리' : '평균 금리로 추정'}</small></span>` : ''}
-        ${API ? `<button class="ghost" type="button" data-afset="good">계속 잘될 때</button><button class="ghost" type="button" data-afset="demo">예시로 되돌리기</button>` : '<span class="mapnote">서버로 열면 숫자를 고쳐 다시 계산할 수 있어요</span>'}</div></div>`;
+      <div class="af-tools fx-tools">${API ? `<button class="ghost" type="button" data-afset="good">계속 잘될 때</button><button class="ghost" type="button" data-afset="demo">예시로 되돌리기</button>` : '<span class="mapnote">서버로 열면 숫자를 고쳐 다시 계산할 수 있어요</span>'}</div></div>`;
   const kind = fxAfterState(AF)[0];
-  return fxWrap('fx-after', kind, `<div class="kicker">출점 후 관리 · ${esc(s.관심지역 || s.지역)} ${esc(s.업종)}</div>
-  <div id="afb">${afterBody()}</div>
-  <div id="afb1">${fxAfterKf()}</div>
+  return fxWrap('fx-after', kind, `<div id="afb">${afterBody()}</div>
   <div class="fx-card fx-viz fx-cc"><div class="fx-vh"><b>월 매출</b><span class="fx-tag" id="afbadge">${fxAfterTag()}</span>
       <span class="fx-leg"><span><i class="dotc"></i>실제 (만 원)</span><span><i class="b"></i>예상 범위</span></span><span class="fx-hint" id="afmsg">${API ? FXHINT : ''}</span></div>
     <div id="afchart" class="fx-chart">${afChart(AF)}</div></div>
-  <div id="afb2">${fxAfterRest()}</div>
-  ${fxMore('after', inputs + `<div id="afb3">${fxAfterHow()}</div>`)}
-  <div class="fx-acts">${API ? '<button type="button" class="fx-btn" data-fxgo="sales">매출 직접 입력</button>' : '<button type="button" class="fx-btn" data-fxgo="plan">처음 계획 다시 보기</button>'}
-    <span class="fx-end">판단 참고용이며, 최종 대출 결정은 금융사 심사로 이루어집니다</span></div>`, 'afroot');
+  ${rateBox || AF.대환 ? `<div class="fx-card fx-rl">${rateBox}<div id="afb2">${fxAfterRest()}</div></div>` : '<div id="afb2"></div>'}
+  ${fxFoot(API ? '<button type="button" class="fx-btn" data-fxgo="sales">매출 직접 입력</button>' : '<button type="button" class="fx-btn" data-fxgo="plan">처음 계획 다시 보기</button>',
+    fxMore('after', inputs + `<div id="afb1">${fxAfterKf()}</div><div id="afb3">${fxAfterHow()}</div>`),
+    '<span class="fx-end">판단 참고용 · 최종 대출 결정은 금융사 심사로 이루어집니다</span>')}`, 'afroot');
 }
 async function afCalc(actual) {
   if (!API) return;

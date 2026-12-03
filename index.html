@@ -428,6 +428,120 @@ details.more>summary small{font-size:12.5px;font-weight:500;color:var(--ink3);ma
   .sl .g{grid-template-columns:1fr 1fr}.fund{flex-direction:column;align-items:stretch}.stack{width:100%;height:200px}
   #map{height:320px}.report{padding:22px}.gauge{margin:0 auto}.demo{display:none}.nav{padding:16px}
 }
+
+/* ---------- 1~5단계: 한 화면에 들어오게 (render()가 body에 wz를 붙인다. 6단계·출점 후 관리·심사 참고 화면에는 적용되지 않는다) ---------- */
+body.wz main{padding:16px 28px 12px;min-height:0}
+body.wz .nav{padding:9px 28px 11px;margin-top:0}
+body.wz .nav button{padding:8px 18px;font-size:14px;border-radius:12px}
+body.wz h1{font-size:26px;margin:0;line-height:1.3}
+body.wz .lead{font-size:14.5px;margin-top:6px}
+body.wz .live{margin-bottom:10px;padding:6px 12px;border-radius:10px}
+body.wz .cols{margin-top:14px;gap:32px}
+body.wz .cols.s1{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+body.wz .cols.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+body.wz .cols.s5{grid-template-columns:210px minmax(0,1fr)}
+body.wz .hero{font-size:50px}
+body.wz .one{font-size:13.5px;margin-top:6px}
+body.wz .alert{padding:9px 14px;margin-top:10px;border-radius:12px;gap:10px;align-items:center}
+body.wz .alert b{font-size:14px;display:inline;margin-right:8px}
+body.wz .alert span{font-size:13px}
+body.wz .alert i{width:18px;height:18px;margin-top:0}
+body.wz .alert i::after{font-size:12px;line-height:18px}
+body.wz details{margin-top:8px}
+body.wz .chips{gap:6px;margin-top:10px}
+body.wz .chip{padding:7px 12px;border-radius:10px}
+body.wz .chip .l{font-size:11.5px}
+body.wz .chip .v{font-size:15.5px}
+body.wz .mapnote{margin-top:6px}
+body.wz .band{padding:12px 16px;margin-top:10px;border-radius:14px}
+.sbox{max-height:200px;overflow:auto;overscroll-behavior:contain;padding-right:8px;margin-top:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sbox>.dl,.sbox>.srcs,.sbox>.ck{margin-top:0}
+.sbox>.dl>div:first-child,.sbox>div>.pr:first-child{border-top:0}
+.sbox>.srcs{padding-top:8px;padding-bottom:8px}
+.sbox .alert{margin:8px 0}
+/* 1 */
+.flow1{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#ECEBFB;border-radius:14px;padding:8px 14px;margin-top:10px}
+.flow1 div{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.flow1 i{flex:none;width:30px;height:30px;border-radius:9px;background:#fff;color:var(--p);display:grid;place-content:center}
+.flow1 i svg{width:18px;height:18px}
+.flow1 b{font-size:13.5px}
+.flow1 span{font-size:12.5px;color:var(--ink2)}
+.flow1 em{flex:none;width:22px;height:2px;background:#C9C4F4;border-radius:2px}
+body.wz .form{margin-top:0;padding:16px 18px;max-width:none;border-radius:16px}
+body.wz .fgrp{padding:0}
+body.wz .fg{gap:10px 12px;margin-top:8px}
+body.wz .fld select,body.wz .inw,body.wz .seg2 button{height:38px;border-radius:10px;font-size:14px}
+body.wz .inw input{font-size:14px}
+body.wz .fld{gap:3px}
+body.wz .fld .cta{margin-top:0;padding:0 14px;height:38px;font-size:14.5px;cursor:pointer;box-shadow:none;border-radius:10px;width:100%}
+body.wz details.more{margin-top:12px;padding-top:10px}
+body.wz details.more>summary{font-size:14px}
+body.wz .chat{max-width:none;margin-top:0}
+body.wz .q{font-size:15px;margin-top:0}
+body.wz .q+.rv .ans,body.wz .ans{font-size:15px;padding:8px 14px;margin-top:8px;border-radius:14px 14px 4px 14px}
+body.wz .ans small{font-size:12.5px}
+body.wz .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;max-height:236px;overflow:auto}
+body.wz .opt{padding:9px 12px;min-width:0;border-radius:12px}
+body.wz .opt:hover{transform:none}
+body.wz .opt b{font-size:14.5px}
+body.wz .opt small{font-size:12px}
+/* 2 */
+body.wz #map{height:clamp(280px,calc(100vh - 330px),520px);border-radius:16px}
+body.wz .alts{gap:6px;margin-top:8px;max-height:180px;overflow:auto}
+body.wz .alt{padding:7px 12px;border-radius:12px}
+body.wz .alt b{font-size:14px}
+body.wz .alt .n{font-size:14px}
+body.wz .alertbtn{padding:9px 16px;font-size:13.5px;white-space:normal;text-align:left}
+/* 3 */
+body.wz .stack{height:190px;width:120px}
+body.wz .fund{gap:22px;margin-top:14px}
+body.wz .lg div{padding:7px 0;font-size:14px}
+body.wz .lst{gap:8px;max-height:330px;overflow:auto}
+body.wz .li{padding:10px 14px;border-radius:12px}
+body.wz .li b{font-size:14.5px}
+/* 4 */
+body.wz .tabs button{padding:4px 0 6px;font-size:14.5px}
+body.wz .puz{height:56px;margin-top:10px;border-radius:12px}
+body.wz .pc{padding:7px 12px;font-size:12px}
+body.wz .pc:first-child{border-radius:12px 4px 4px 12px}
+body.wz .pc b{font-size:15px}
+body.wz .n3{margin-top:12px}
+body.wz .n3>div{padding-top:9px;padding-bottom:9px}
+body.wz .n3 .v{font-size:28px;margin-top:0}
+body.wz .n3 .l{font-size:12.5px}
+body.wz .n3 .d{font-size:12px;margin-top:0}
+body.wz .why{font-size:14.5px;margin-top:0}
+body.wz .ck{margin-top:4px}
+body.wz .ck li{padding:6px 0;font-size:13.5px}
+body.wz .ec{padding:9px 12px;margin-top:8px;border-radius:12px}
+body.wz .ec .h{font-size:13.5px}
+body.wz .ec p{font-size:13px;margin-top:4px}
+body.wz .ec details{margin-top:4px}
+body.wz .ecs{max-height:282px;overflow:auto}
+body.wz details[open] details:not([open])>summary::after{transform:rotate(45deg);margin-top:-3px}
+body.wz .cols.c3 .sbox{max-height:150px}
+.wl{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45;color:#7A4A00;background:var(--warn-bg);border-radius:10px;padding:6px 10px;margin-bottom:6px}
+.wl i{flex:none;width:16px;height:16px;border-radius:50%;background:currentColor;position:relative;margin-top:1px}
+.wl i::after{content:"!";position:absolute;inset:0;color:#fff;font-style:normal;font-weight:800;font-size:11px;text-align:center;line-height:16px}
+body.wz .cols.s5 .sbox{max-height:146px}
+body.wz .pr{padding:7px 0;font-size:13px}
+body.wz .dl div{padding:6px 0}
+/* 5 */
+body.wz .gauge{width:184px;height:184px;margin:0 auto}
+body.wz .gauge svg{width:100%;height:100%;display:block}
+body.wz .gauge .c b{font-size:42px}
+body.wz .gauge .c>span{font-size:12px}
+body.wz .cols.s5 .chips{display:grid;grid-template-columns:1fr}
+body.wz .play{padding:6px 14px;font-size:12.5px}
+@media (max-width:900px){
+  body.wz main{padding:14px 16px 12px}body.wz .nav{padding:9px 16px 11px}
+  body.wz h1{font-size:22px}body.wz .hero{font-size:42px}
+  body.wz .cols,body.wz .cols.s1,body.wz .cols.c3,body.wz .cols.s5{grid-template-columns:minmax(0,1fr);gap:18px}
+  body.wz #map{height:300px}body.wz .stack{width:100%;height:140px}body.wz .n3 .v{font-size:20px}
+  .flow1{flex-direction:column;align-items:flex-start;gap:8px}.flow1 em{display:none}
+  body.wz .cols.s5 .chips{grid-template-columns:1fr 1fr}
+  body.wz .ecs,body.wz .lst,body.wz .alts,body.wz .opts{max-height:none}
+}
 </style>
 <link rel="stylesheet" href="ui/home.css">
 <link rel="stylesheet" href="ui/features.css">
@@ -521,35 +635,33 @@ function p1() {
   const s = D.요약, has = FORM.출점유형 !== '예비창업';
   const sectors = OPTS ? OPTS.업종.map(x => ({v: x.이름, t: x.이름 + (x.구분 === '근사' ? ' (비슷한 업종 기준)' : '')})) : [];
   const areas = OPTS ? OPTS.상권.map(x => ({v: x.이름, t: `${x.이름} · ${x.시군구}`})) : [];
-  return `<div class="kicker">1 / 6 · 시작</div><h1>사장님 정보를<br>알려 주세요</h1>
-  <div class="band flow rv" aria-label="이용 순서">
-    <div class="fs"><i>${ICON.pin}</i><b>상권·업종·자금 입력</b><span>사장님이 넣는 것</span></div><em></em>
-    <div class="fs"><i>${ICON.calc}</i><b>필요 자금·대출 조합·생존 확률</b><span>코드가 계산하고 AI가 설명</span></div><em></em>
-    <div class="fs"><i>${ICON.bag}</i><b>핀다에서 대출 신청</b><span>결과를 보고 사장님이 결정</span></div>
+  return `<h1>사장님 정보를 알려 주세요</h1>
+  <div class="flow1 rv" aria-label="이용 순서">
+    <div><i>${ICON.pin}</i><b>상권·업종·자금 입력</b></div><em></em>
+    <div><i>${ICON.calc}</i><b>필요 자금·대출 조합·생존 확률</b><span>코드가 계산, AI가 설명</span></div><em></em>
+    <div><i>${ICON.bag}</i><b>핀다에서 대출 신청</b><span>결정은 사장님이</span></div>
   </div>
-  ${API ? `<div class="form rv">
+  <div class="cols s1">
+  <div>${API ? `<div class="form rv">
     <div class="fgrp"><b>세 가지만 알려 주세요</b>
-      <div class="fg">${fld('업종', '업종', {options: sectors, blank: '업종 고르기'})}${fld('관심상권', '관심 상권', {options: areas, blank: '상권 고르기'})}${fld('가진자금', '가진 자금', {unit: '만 원', ph: '예: 2000'})}</div></div>
-    <details class="more" id="more" ${MORE ? 'open' : ''}><summary>더 정확하게 보기<small>비운 칸은 기본값으로 계산해요</small></summary>
-    <div class="fgrp"><b>어떤 가게를 여시나요?</b>
-      <div class="fg">
-        <div class="fld wide"><span>출점 유형</span><div class="seg2">${OPTS.출점유형.map(x => `<button type="button" data-kind="${x}" aria-pressed="${FORM.출점유형 === x}">${x === '사업장 이전' ? '이전' : x === '2호점 출점' ? '2호점' : x}</button>`).join('')}</div></div></div></div>
-    <div class="fgrp"><b>자금</b>
-      <div class="fg">${fld('희망대출', '희망 대출 금액', {unit: '만 원', ph: '예: 5000', help: '비우면 총 필요 자금 − 가진 자금'})}${fld('기존대출잔액', '기존 대출 잔액', {unit: '만 원', ph: '없으면 0'})}${fld('기존대출금리', '기존 대출 금리', {unit: '%', ph: '예: 5.5', help: '비우면 한국은행 평균(가정)'})}
-        ${fld('인테리어견적', '인테리어·장비 견적', {unit: '만 원', opt: true, help: '넣으면 가정 대신 이 값을 써요'})}</div></div>
-    <div class="fgrp"><b>사장님</b>
-      <div class="fg">${fld('대표나이', '대표 나이', {unit: '세', ph: '예: 38'})}${fld('직원수', '직원 수', {unit: '명', ph: '예: 2'})}${fld('연체', '최근 1년 연체', {options: OPTS.연체.map(x => ({v: x, t: x}))})}${fld('신용점수', '신용점수', {unit: '점', opt: true, help: '비우면 750점(가정)'})}</div></div>
-    ${has ? `<div class="fgrp"><b>기존 가게</b>
-      <div class="fg">${fld('월매출', '월매출', {unit: '만 원', ph: '예: 2500', help: '비우면 같은 업종 평균'})}${fld('월비용', '월비용', {unit: '만 원', ph: '예: 1900', help: '재료비·인건비·임차료 등 전부'})}${fld('업력개월', '영업한 기간', {unit: '개월', opt: true, help: '비우면 36개월(가정)'})}</div></div>` : ''}
-    </details>
+      <div class="fg">${fld('업종', '업종', {options: sectors, blank: '업종 고르기'})}${fld('관심상권', '관심 상권', {options: areas, blank: '상권 고르기'})}${fld('가진자금', '가진 자금', {unit: '만 원', ph: '예: 2000'})}
+        <div class="fld"><span>&nbsp;</span><button class="cta" type="button" data-calc="1" ${BUSY ? 'disabled' : ''}>${BUSY ? '계산하는 중…' : '계산하기'}</button></div></div></div>
     ${ERR ? `<div class="alert"><i></i><div><b>${esc(ERR)}</b></div></div>` : ''}
-    <div class="fbtn"><button class="cta" type="button" data-calc="1" ${BUSY ? 'disabled' : ''} style="cursor:pointer;margin-top:0">${BUSY ? '계산하는 중…' : '이 정보로 계산하기'}</button>
-      <span class="mapnote">입력값은 저장하지 않아요. 새로고침하면 사라져요 · 실서비스에서는 핀다 앱 정보로 자동 입력돼요</span></div>
-  </div>` : `<div class="alert w rv"><i></i><div><b>직접 입력은 로컬 서버로 열어야 쓸 수 있어요</b><span>finda 폴더에서 python server.py 를 실행한 뒤 http://localhost:5173 으로 열어 주세요. 지금은 예시만 볼 수 있어요</span></div></div>`}
+    <details class="more" id="more" ${MORE ? 'open' : ''}><summary>더 정확하게 보기<small>비운 칸은 기본값으로 계산해요</small></summary>
+      <div class="fg">
+        <div class="fld" style="grid-column:${has ? '1 / -1' : 'span 3'}"><span>출점 유형</span><div class="seg2">${OPTS.출점유형.map(x => `<button type="button" data-kind="${x}" aria-pressed="${FORM.출점유형 === x}">${x === '사업장 이전' ? '이전' : x === '2호점 출점' ? '2호점' : x}</button>`).join('')}</div></div>
+        ${fld('희망대출', '희망 대출 금액', {unit: '만 원', ph: '예: 5000', help: '비우면 총 필요 자금 − 가진 자금'})}${fld('인테리어견적', '인테리어·장비 견적', {unit: '만 원', opt: true, help: '넣으면 가정 대신 이 값'})}
+        ${fld('기존대출잔액', '기존 대출 잔액', {unit: '만 원', ph: '없으면 0'})}${fld('기존대출금리', '기존 대출 금리', {unit: '%', ph: '예: 5.5', help: '비우면 한국은행 평균(가정)'})}${fld('대표나이', '대표 나이', {unit: '세', ph: '예: 38'})}${fld('직원수', '직원 수', {unit: '명', ph: '예: 2'})}
+        ${fld('연체', '최근 1년 연체', {options: OPTS.연체.map(x => ({v: x, t: x}))})}${fld('신용점수', '신용점수', {unit: '점', opt: true, help: '비우면 750점(가정)'})}
+        ${has ? `${fld('월매출', '기존 가게 월매출', {unit: '만 원', ph: '예: 2500', help: '비우면 같은 업종 평균'})}${fld('월비용', '기존 가게 월비용', {unit: '만 원', ph: '예: 1900', help: '재료비·인건비·임차료 전부'})}${fld('업력개월', '영업한 기간', {unit: '개월', opt: true, help: '비우면 36개월(가정)'})}` : ''}
+      </div>
+    </details>
+    <div class="mapnote">입력값은 저장하지 않아요 · 실서비스에서는 핀다 앱 정보로 자동 입력돼요</div>
+  </div>` : `<div class="alert w rv" style="margin-top:0"><i></i><div><b>직접 입력은 로컬 서버에서만 돼요</b><span>python server.py 실행 후 http://localhost:5173 · 지금은 예시만 볼 수 있어요</span></div></div>`}</div>
   <div class="chat">
     <div class="q rv">예시 불러오기</div>
     <div class="opts rv">${IDX.map(m => `<button class="opt" data-id="${m.id}" aria-pressed="${m.id === D.id}"><b>${esc(m.업종)}</b><small>${esc(m.관심지역 || '관심 상권 없음')} · ${esc(m.희망용도 || '')}</small></button>`).join('')}</div>
-    <div class="q rv" style="font-size:16px">지금 보고 있는 결과</div>
+    <div class="q rv" style="margin-top:16px">지금 보고 있는 결과</div>
     <div class="rv"><span class="ans">${esc(s.관심지역 || '관심 상권 없음')} ${esc(s.업종)} <small>${esc(s.희망용도 || '')} · 대출 ${won(s.희망자금)}</small></span></div>
     <div class="chips rv">
       <div class="chip"><div class="l">월 여유 현금</div><div class="v">${s.월여유현금.값 == null ? '확인 필요' : won(s.월여유현금.값)}${dot(s.월여유현금.표시, s.월여유현금.출처)}</div></div>
@@ -558,7 +670,8 @@ function p1() {
       <div class="chip"><div class="l">최근 1년 연체</div><div class="v">${esc(s.연체)}</div></div>
       ${s.가진자금 != null ? `<div class="chip"><div class="l">가진 자금</div><div class="v">${won(s.가진자금)}</div></div>` : ''}
     </div>
-    ${s.사업장확인 ? `<div class="alert w rv"><i></i><div><b>현재 사업장 확인이 필요해요</b><span>보증금·월세가 모두 0이에요</span></div></div>` : ''}
+    ${s.사업장확인 ? `<div class="alert w rv"><i></i><div><b>현재 사업장 확인 필요</b><span>보증금·월세가 모두 0이에요</span></div></div>` : ''}
+  </div>
   </div>`;
 }
 function liveBody(extra = {}) {      // 다시 계산을 부탁할 때 보낼 내용: 직접 입력이면 입력값, 예시면 회원 번호
@@ -596,8 +709,8 @@ async function fetchAI(id, seq) {     // AI 판단은 따로 받는다. 늦거�
 
 /* ---------- 2 상권 ---------- */
 function mkCard(m) {
-  return `<div class="sumrow">${st(m.판정)}<b style="font-size:20px;letter-spacing:-.03em">${esc(m.상권명)}</b></div>
-  <div class="hero" style="margin-top:14px">${cnt(m.평균폐업률, 'pct')}</div>
+  return `<div class="sumrow">${st(m.판정)}<b style="font-size:18px;letter-spacing:-.03em">${esc(m.상권명)}</b></div>
+  <div class="hero" style="margin-top:8px">${cnt(m.평균폐업률, 'pct')}</div>
   <div class="one">최근 4분기 평균 폐업률${dot('', 'data/상권분석 CSV 폐업수/기초점포수의 4분기 평균')}</div>
   <div class="chips">
     <div class="chip"><div class="l">점포당 월 매출</div><div class="v">${esc(m.매출구간)}</div></div>
@@ -607,21 +720,21 @@ function mkCard(m) {
 }
 function p2() {
   const g = D.진단, mp = D.지도;
-  if (!g || !mp) return `<div class="kicker">2 / 6 · 상권 진단</div><h1>상권 진단은 건너뛰어요</h1><p class="lead">점포가 필요 없는 업종이거나 관심 상권이 없어요.</p>`;
+  if (!g || !mp) return `<h1>상권 진단은 건너뛰어요</h1><p class="lead">점포가 필요 없는 업종이거나 관심 상권이 없어요.</p>`;
   const cur = mp.상권.find(x => x.상권명 === (selMk || g.상권명)) || mp.상권.find(x => x.상권명 === g.상권명);
   const a = D.대안;
-  return `<div class="kicker">2 / 6 · 상권 진단</div><h1>${esc(g.상권명)}, ${g.판정 === '양호' ? '괜찮아 보여요' : g.판정 === '주의' ? '조심해서 봐야 해요' : '판단하기 어려워요'}</h1>
+  return `<h1>${esc(g.상권명)}, ${g.판정 === '양호' ? '괜찮아 보여요' : g.판정 === '주의' ? '조심해서 봐야 해요' : '판단하기 어려워요'}</h1>
   ${reviewBox()}
   <div class="cols">
-    <div class="rv"><div id="map"></div><div class="mapnote">원이나 핀을 누르면 자세히 볼 수 있어요 · 좌표와 매물 위치는 근사예요${dot('근사', mp.좌표출처 + '. 매물은 정확한 위치가 없어 상권 중심 주변에 모아 표시. 원 크기: ' + (mp.점포수출처 || '') + ' · 원 색: ' + (mp.폐업률출처 || '') + ' · 지도: © OpenStreetMap contributors')}</div></div>
+    <div class="rv"><div id="map"></div><div class="mapnote">원이나 핀을 누르면 자세히 보여요 · 위치는 근사${dot('근사', mp.좌표출처 + '. 매물은 정확한 위치가 없어 상권 중심 주변에 모아 표시. 원 크기: ' + (mp.점포수출처 || '') + ' · 원 색: ' + (mp.폐업률출처 || '') + ' · 지도: © OpenStreetMap contributors')}</div></div>
     <div>
       <div id="mk" class="rv">${mkCard(cur)}</div>
-      ${g.신호.length ? `<details class="rv"><summary>위험 신호 ${g.신호.length}개</summary><div class="dl">${g.신호.map(x => `<div><span>${esc(x)}</span><span></span></div>`).join('')}</div></details>` : ''}
-      ${a ? `<div class="rv" style="margin-top:24px"><b>이런 상권도 있어요</b> <span class="muted" style="font-size:12.5px">${esc(a.권역)} · ${esc(a.범위)}</span>${dot('', (a.기준 || '') + '의 권역 안에서 먼저 찾아요. 서울·경기·인천은 수도권 하나로 봐요')}
+      ${g.신호.length ? `<details class="rv" name="d2"><summary>위험 신호 ${g.신호.length}개</summary><div class="sbox"><div class="dl">${g.신호.map(x => `<div><span>${esc(x)}</span><span></span></div>`).join('')}</div></div></details>` : ''}
+      ${a ? `<div class="rv" style="margin-top:14px"><b>이런 상권도 있어요</b> <span class="muted" style="font-size:12.5px">${esc(a.권역)} · ${esc(a.범위)}</span>${dot('', (a.기준 || '') + '의 권역 안에서 먼저 찾아요. 서울·경기·인천은 수도권 하나로 봐요')}
         <div class="alts">${a.목록.length ? a.목록.map(x => `<button class="alt" data-mk="${esc(x.상권명)}" aria-pressed="${selMk === x.상권명}"><span><b>${esc(x.상권명)}</b><small>${esc(x.시군구)} · 매물 ${x.거래중}건</small></span><span class="n">${pct(x.평균폐업률)}</span></button>`).join('') : '<span class="muted">조건에 맞는 상권이 없어요</span>'}</div>
         </div>` : ''}
-      ${API ? `<div class="rv" style="margin-top:14px"><button class="alertbtn" type="button" data-rearea="1" ${selMk && selMk !== g.상권명 ? '' : 'disabled'}>${selMk && selMk !== g.상권명 ? esc(selMk) + ' 기준으로 다시 계산' : '지도나 목록에서 다른 상권을 누르면 다시 계산할 수 있어요'}</button></div>` : `<div class="mapnote">로컬 서버(python server.py)로 열면 다른 상권으로 다시 계산할 수 있어요</div>`}
-      <details class="rv"><summary>판정 기준과 출처</summary><ul class="srcs"><li>${esc(g.출처)}</li><li>주의: 최근 2분기 연속 폐업 초과 또는 폐업률 상위 25% (기준 ${pct(g.상위기준)})</li><li>점포 10개 미만이면 판정 보류 (가정)</li></ul></details>
+      ${API ? `<div class="rv" style="margin-top:10px"><button class="alertbtn" type="button" data-rearea="1" ${selMk && selMk !== g.상권명 ? '' : 'disabled'}>${selMk && selMk !== g.상권명 ? esc(selMk) + ' 기준으로 다시 계산' : '다른 상권을 누르면 다시 계산할 수 있어요'}</button></div>` : `<div class="mapnote">다른 상권으로 다시 계산하려면 로컬 서버(python server.py)로 열어 주세요</div>`}
+      <details class="rv" name="d2"><summary>판정 기준과 출처</summary><ul class="srcs"><li>${esc(g.출처)}</li><li>주의: 최근 2분기 연속 폐업 초과 또는 폐업률 상위 25% (기준 ${pct(g.상위기준)})</li><li>점포 10개 미만이면 판정 보류 (가정)</li></ul></details>
     </div>
   </div>`;
 }
@@ -682,27 +795,27 @@ function pickMk(name, fromMap) {
   const el = $('#mk'); el.style.opacity = 0;
   setTimeout(() => { el.innerHTML = mkCard(m); el.style.transition = 'opacity .3s'; el.style.opacity = 1; countUp(el); }, 160);
   $$('.alt').forEach(b => b.setAttribute('aria-pressed', b.dataset.mk === name));
-  const rb = $('[data-rearea]'); if (rb) { const other = name !== D.진단.상권명; rb.disabled = !other; rb.textContent = other ? name + ' 기준으로 다시 계산' : '지도나 목록에서 다른 상권을 누르면 다시 계산할 수 있어요'; }
+  const rb = $('[data-rearea]'); if (rb) { const other = name !== D.진단.상권명; rb.disabled = !other; rb.textContent = other ? name + ' 기준으로 다시 계산' : '다른 상권을 누르면 다시 계산할 수 있어요'; }
 }
 
 /* ---------- 3 매물·필요 자금 ---------- */
 function p3() {
   const m = D.매물;
-  if (!m) return `<div class="kicker">3 / 6 · 매물·필요 자금</div><h1>매물 단계는 건너뛰어요</h1><p class="lead">빌릴 금액은 희망자금 ${won(D.부족자금)}으로 봤어요.</p>`;
+  if (!m) return `<h1>매물 단계는 건너뛰어요</h1><p class="lead">빌릴 금액은 희망자금 ${won(D.부족자금)}으로 봤어요.</p>`;
   if (!m.선택.length) { const alt = (D.선택지 || []).find(o => o.이름.startsWith('③') && !o.해당없음);
-    return `<div class="kicker">3 / 6 · 매물·필요 자금</div><h1>${esc(D.요약.관심지역)}에는 지금<br>거래 중인 매물이 없어요</h1>
+    return `<h1>지금은 고를 매물이 없어요</h1>
     ${alertBox()}
     <div class="alert w rv"><i></i><div><b>필요 자금을 계산하지 못했어요</b><span>대출 조합은 참고용으로만 보여 드려요</span></div></div>
-    ${alt ? `<div class="rv" style="margin-top:26px"><b>대신 이런 곳은 어때요</b> <span class="st chk">대안 제안</span>
+    ${alt ? `<div class="rv" style="margin-top:16px"><b>대신 이런 곳은 어때요</b> <span class="st chk">대안 제안</span>
       <div class="chips"><div class="chip"><div class="l">대안 상권</div><div class="v">${esc(alt.상권)}</div></div><div class="chip"><div class="l">총 필요 자금</div><div class="v">${won(alt.총필요자금)}</div></div><div class="chip"><div class="l">월 최대 상환</div><div class="v">${alt.월최대상환 == null ? '-' : won(alt.월최대상환)}</div></div><div class="chip"><div class="l">생존 확률</div><div class="v">${alt.생존확률 == null ? '-' : pct(alt.생존확률)}${dot('가정', '대안 상권의 첫 번째 매물로 같은 계산을 다시 돌린 값')}</div></div></div>
       <p class="mapnote">${esc(alt.설명)} · 자세한 비교는 6단계 '선택지 비교'에서 볼 수 있어요</p></div>` : ''}`; }
   const f = fundsOf(), keys = ['보증금', '권리금', '인테리어·장비', '초기 운영비'], tot = f['총 필요 자금'];
   const sum = keys.reduce((a, k) => a + (f[k].값 || 0), 0) || 1;
-  return `<div class="kicker">3 / 6 · 매물·필요 자금</div><h1>가게를 여는 데<br>이만큼 들어요</h1>
+  return `<h1>가게를 여는 데 이만큼 들어요</h1>
   <div class="cols">
     <div>
       <div class="rv"><div class="hero">${cnt(tot.값, 'won')}${dot(tot.표시, tot.출처)}</div><div class="one">고른 매물(${esc(listing().건물)} ${esc(listing().층)}층 · ${listing().평}평) 기준 · 권리금과 인테리어는 높은 쪽으로 계산${dot('', '매물 번호 ' + listing().id)}</div></div>
-      <div class="fund rv" style="margin-top:28px">
+      <div class="fund rv">
         <div class="stack">${keys.map((k, i) => `<div class="blk c${i + 1}" style="flex-basis:${(f[k].값 || 0) / sum * 100}%;animation-delay:${i * 160}ms" title="${k}"></div>`).join('')}</div>
         <div class="lg">${keys.slice().reverse().map(k => { const i = keys.indexOf(k); return `<div><span><i class="blk c${i + 1}" style="animation:none"></i>${k}</span><b>${won(f[k].값)}${dot(f[k].표시, f[k].출처)}</b></div>`; }).join('')}</div>
       </div>
@@ -710,9 +823,9 @@ function p3() {
     </div>
     <div>
       <b class="rv">매물을 골라 보세요</b> <span class="muted" style="font-size:12.5px">거래중 ${m.거래중건수}건</span>
-      <div class="lst" style="margin-top:12px">${m.선택.map((l, i) => `<button class="li rv" data-pick="${i}" aria-pressed="${i === pick}"><b>${esc(l.건물)} ${esc(l.층)}층 · ${l.평}평</b>${st(l.예산)}<small>보증금 ${won(l.보증금)} · 월 ${won(l.월세 + l.관리비)} · 직전 ${esc(l.직전업종)}</small></button>`).join('')}</div>
-      ${m.미확정.length ? `<details class="rv"><summary>근처 다른 매물 ${m.미확정.length}건 (위치 확인 필요)</summary><div class="dl">${m.미확정.map(l => `<div><span>${esc(l.건물)} ${esc(l.층)}층 · ${l.평}평</span><span>${l.합계 != null ? '보증금+권리금 ' + won(l.합계) : '보증금 ' + won(l.보증금)}</span></div>`).join('')}</div><p class="mapnote">주소상 ${esc(D.요약.관심지역)} 근처지만 정확한 상권은 확인이 필요해요</p></details>` : ''}
-      <details class="rv"><summary>정렬 기준과 출처</summary><ul class="srcs"><li>예산 안 → 직전 업종이 같은 매물 → 1층 → 월세 낮은 순으로 보여 드려요</li><li>출처: 핀다 제공 상가 임대매물 데이터(2026년 8~11월, 거래 중 매물)</li>${API ? '<li>매물을 고르면 그 매물로 전체를 다시 계산해요</li>' : ''}</ul></details>
+      <div class="lst" style="margin-top:8px">${m.선택.map((l, i) => `<button class="li rv" data-pick="${i}" aria-pressed="${i === pick}"><b>${esc(l.건물)} ${esc(l.층)}층 · ${l.평}평</b>${st(l.예산)}<small>보증금 ${won(l.보증금)} · 월 ${won(l.월세 + l.관리비)} · 직전 ${esc(l.직전업종)}</small></button>`).join('')}</div>
+      ${m.미확정.length ? `<details class="rv" name="d3"><summary>근처 다른 매물 ${m.미확정.length}건 (위치 확인 필요)</summary><div class="sbox"><div class="dl">${m.미확정.map(l => `<div><span>${esc(l.건물)} ${esc(l.층)}층 · ${l.평}평</span><span>${l.합계 != null ? '보증금+권리금 ' + won(l.합계) : '보증금 ' + won(l.보증금)}</span></div>`).join('')}</div></div><p class="mapnote">주소상 ${esc(D.요약.관심지역)} 근처지만 정확한 상권은 확인이 필요해요</p></details>` : ''}
+      <details class="rv" name="d3"><summary>정렬 기준과 출처</summary><ul class="srcs"><li>예산 안 → 직전 업종이 같은 매물 → 1층 → 월세 낮은 순으로 보여 드려요</li><li>출처: 핀다 제공 상가 임대매물 데이터(2026년 8~11월, 거래 중 매물)</li>${API ? '<li>매물을 고르면 그 매물로 전체를 다시 계산해요</li>' : ''}</ul></details>
     </div>
   </div>`;
 }
@@ -743,47 +856,47 @@ function whyLine(c) {       // 왜 이 조합인지: 쉬운 말 한 줄. 자세�
 }
 function p4() {
   const A = D.조합.기본, B = D.조합.확인시, c = combo(), n = D.판정수;
-  if (!c) return `<div class="kicker">4 / 6 · 대출 조합</div><h1>조합할 상품이 없어요</h1>${reviewBox()}`;
+  if (!c) return `<h1>조합할 상품이 없어요</h1>${reviewBox()}`;
   const isB = c === B && A, d = k => isB ? c[k] - A[k] : null;        // 차이는 '확인 시 조합' 탭에서만 보여 준다
   const dl = v => v == null || Math.abs(v) < .5 ? '' : ` · 기본 조합보다 ${won(Math.abs(v))} ${v > 0 ? '많아요' : '적어요'}`;
   const todo = todoTop(todoItems()), sv = c.선택 && c.선택.생존확률 != null ? c.선택.생존확률 : null;
   const safe = !D.안전상환 ? ['chk', '감당 가능 여부 확인 필요', '기존 가게의 월 여유 현금을 알 수 없어 확인이 필요해요'] : c.최대월 <= D.안전상환 ? ['ok', '매달 감당 가능 ✓', ''] : ['no', '매달 감당하기 어려워요', ''];
   const li = ([a, b]) => `<li><label><input type="checkbox"><span>${esc(a)}<small>${esc(b)}</small></span></label></li>`;
-  return `<div class="kicker">4 / 6 · 대출 조합</div><h1>${won(c.금액)}, 이렇게 채워요</h1>
+  const elig = eligBlock();
+  return `<h1>${won(c.금액)}, 이렇게 채워요</h1>
   ${reviewBox()}${D.참고용 ? `<div class="alert w rv"><i></i><div><b>참고용(매물 확정 전)</b><span>희망자금만으로 계산했어요</span></div></div>` : ''}
-  <div style="margin-top:26px" class="rv">${B && A ? `<div class="tabs" role="tablist"><button role="tab" data-tab="기본" aria-selected="${tab === '기본'}">기본 조합</button><button role="tab" data-tab="확인시" aria-selected="${tab === '확인시'}">확인 시 조합</button></div>` : ''}
+  <div style="margin-top:10px" class="rv">${B && A ? `<div class="tabs" role="tablist"><button role="tab" data-tab="기본" aria-selected="${tab === '기본'}">기본 조합</button><button role="tab" data-tab="확인시" aria-selected="${tab === '확인시'}">확인 시 조합</button></div>` : ''}
     <div class="puz">${c.rows.map((r, i) => `<div class="pc k${i + 1}" style="flex:${r.금액} 1 0;animation-delay:${i * 180}ms"><b>${won(r.금액)}</b>${esc(r.상품명)}</div>`).join('')}${c.못채움 > 0 ? `<div style="flex:${c.못채움} 1 0;display:grid;place-content:center;font-size:12px;color:var(--ink3)">못 채움 ${won(c.못채움)}</div>` : ''}</div>
   </div>
   <div class="n3 rv">
     <div><div class="l">${c.거치있음 ? '거치 후 ' : ''}가장 많이 내는 달${dot('가정', '적용 금리는 범위 중간값, 대출 기간은 상품 최대 기간으로 계산. 출처: 핀다 제공 대출상품 목록 데이터')}</div><div class="v">${cnt(c.최대월, 'won')}</div><div class="d">${c.거치있음 ? '거치 중' : '첫 달'} ${won(c.첫달)}${dl(d('최대월'))}</div></div>
     <div><div class="l">총이자</div><div class="v">${cnt(c.총이자, 'won')}</div><div class="d">${c.보증료 > 0.5 ? `보증료 ${won(c.보증료)} 별도${dot('가정', '보증료 = 원금 × 보증료율 × 대출 기간. 보증료율은 상품 문구의 값(범위면 중간값)')}` : '대출 기간 전체'}${dl(d('총이자'))}</div></div>
-    <div><div class="l">생존 확률${dot('가정', '5단계 생존 확률과 같은 계산이에요. 가정이 많은 값이라 참고로 봐 주세요')}</div><div class="v">${sv != null ? pct(sv, 0) : '계산 전'}</div><div class="d">${sv != null ? '이 조합으로 새 가게가 버틸 확률' : '매물이 정해져야 계산해요'}</div></div>
+    <div><div class="l">생존 확률${dot('가정', '5단계 생존 확률과 같은 계산이에요. 가정이 많은 값이라 참고로 봐 주세요')}</div><div class="v">${sv != null ? pct(sv, 0) : '계산 전'}</div><div class="d">${sv != null ? '새 가게가 버틸 확률' : '매물이 정해져야 계산해요'}</div></div>
   </div>
-  <div class="rv" style="margin-top:16px"><div class="sumrow"><span class="st ${safe[0]}" style="font-size:13.5px;padding:6px 14px">${safe[1]}</span>${dot('가정', safe[2] || '가장 많이 내는 달의 상환액 ' + won(c.최대월) + ' ≤ 안전 기준 ' + won(D.안전상환) + ' (기존 가게 월 여유 현금의 50%)')}</div>
-    <div class="why">${esc(whyLine(c))}</div></div>
-  <div class="cols" style="margin-top:22px">
+  <div class="rv sumrow" style="margin-top:10px"><span class="st ${safe[0]}" style="font-size:13px;padding:5px 12px">${safe[1]}</span>${dot('가정', safe[2] || '가장 많이 내는 달의 상환액 ' + won(c.최대월) + ' ≤ 안전 기준 ' + won(D.안전상환) + ' (기존 가게 월 여유 현금의 50%)')}
+    <span class="why" style="margin-left:6px">${esc(whyLine(c))}</span></div>
+  <div class="cols ${elig ? 'c3' : ''}">
     <div>
-      ${c.경고.map(x => `<div class="alert w rv" style="margin-top:0;margin-bottom:10px"><i></i><div><span>${esc(plain(x.replace(/^LP\d+: /, '')))}</span></div></div>`).join('')}
-      ${lenderOwner()}
-      ${c.선택 ? `<details class="rv" style="margin-top:8px"><summary>왜 이 조합인지 자세히</summary><ul class="srcs"><li>${esc(c.선택.이유)}</li></ul>
+      ${c.경고.map(x => `<div class="wl rv"><i></i><span>${esc(plain(x.replace(/^LP\d+: /, '')))}</span></div>`).join('')}
+      ${c.선택 ? `<details class="rv" name="d4" style="margin-top:0"><summary>왜 이 조합인지 자세히</summary><div class="sbox"><ul class="srcs"><li>${esc(c.선택.이유)}</li></ul>
         ${c.최소비용 && !c.선택.최소비용과같음 ? `<div class="dl">
         <div><span><b>비교: 총 비용이 가장 적은 조합</b><br><span class="muted">${c.최소비용.rows.map(r => esc(r.상품명) + ' ' + won(r.금액)).join(' + ')}</span></span><span></span></div>
         <div><span>총 비용 (총이자 + 보증료)</span><span>${won(c.최소비용.총비용)}<br><span class="muted">지금 조합 ${won(c.총비용)}</span></span></div>
         <div><span>가장 많이 내는 달의 상환액</span><span>${won(c.최소비용.최대월)}<br><span class="muted">지금 조합 ${won(c.최대월)}</span></span></div>
         <div><span>생존 확률</span><span>${c.최소비용.생존확률 == null ? '계산 전' : pct(c.최소비용.생존확률)}<br><span class="muted">${c.최소비용.생존확률 == null || sv == null ? '매물이 정해져야 계산해요' : '지금 조합 ' + pct(sv)}</span></span></div>
-      </div>${(c.최소비용.경고 || []).map(x => `<div class="alert w" style="margin-top:12px"><i></i><div><span>${esc(plain(x.replace(/^LP\d+: /, '')))}</span></div></div>`).join('')}` : ''}</details>` : ''}
-      <details class="rv"><summary>상품별 조건</summary><div class="dl">${c.rows.map(r => `<div><span>${esc(r.상품명)} ${st(r.상태)}<br><span class="muted">${esc(r.금융사)} · ${esc(r.상환방식)} · ${r.기간}개월</span></span><span>${r.최저금리}~${r.최고금리}%<br><span class="muted">월 ${r.첫달.toFixed(1)}만 → ${r.최대월.toFixed(1)}만</span></span></div>`).join('')}</div></details>
-      <details class="rv"><summary><span class="sumrow">상품 20개 판정 <span class="st ok">가능 ${n['가능'] || 0}</span><span class="st chk">확인 필요 ${n['확인 필요'] || 0}</span><span class="st no">불가 ${n['불가'] || 0}</span></span></summary>
-        <div>${D.상품.slice().sort((a, b) => ({'가능': 0, '확인 필요': 1, '불가': 2}[a.상태] - {'가능': 0, '확인 필요': 1, '불가': 2}[b.상태]) || a.최고금리 - b.최고금리).map(p => `<div class="pr"><span>${esc(p.상품명)}<small>${esc(plain((p.상태 === '불가' ? p.사유 : p.확인.concat(p.메모)).join(' · ') || p.금융사))}</small></span><span style="text-align:right;flex:none">${st(p.상태)}<small>${p.최저금리}~${p.최고금리}%${p.상태 !== '불가' && p.한도_만원 ? ' · ' + won(p.한도_만원) : ''}</small></span></div>`).join('')}</div>
+      </div>${(c.최소비용.경고 || []).map(x => `<div class="alert w"><i></i><div><span>${esc(plain(x.replace(/^LP\d+: /, '')))}</span></div></div>`).join('')}` : ''}</div></details>` : ''}
+      <details class="rv" name="d4"><summary>상품별 조건</summary><div class="sbox"><div class="dl">${c.rows.map(r => `<div><span>${esc(r.상품명)} ${st(r.상태)}<br><span class="muted">${esc(r.금융사)} · ${esc(r.상환방식)} · ${r.기간}개월</span></span><span>${r.최저금리}~${r.최고금리}%<br><span class="muted">월 ${r.첫달.toFixed(1)}만 → ${r.최대월.toFixed(1)}만</span></span></div>`).join('')}</div></div></details>
+      <details class="rv" name="d4"><summary><span class="sumrow">상품 20개 판정 <span class="st ok">가능 ${n['가능'] || 0}</span><span class="st chk">확인 필요 ${n['확인 필요'] || 0}</span><span class="st no">불가 ${n['불가'] || 0}</span></span></summary>
+        <div class="sbox"><div>${D.상품.slice().sort((a, b) => ({'가능': 0, '확인 필요': 1, '불가': 2}[a.상태] - {'가능': 0, '확인 필요': 1, '불가': 2}[b.상태]) || a.최고금리 - b.최고금리).map(p => `<div class="pr"><span>${esc(p.상품명)}<small>${esc(plain((p.상태 === '불가' ? p.사유 : p.확인.concat(p.메모)).join(' · ') || p.금융사))}</small></span><span style="text-align:right;flex:none">${st(p.상태)}<small>${p.최저금리}~${p.최고금리}%${p.상태 !== '불가' && p.한도_만원 ? ' · ' + won(p.한도_만원) : ''}</small></span></div>`).join('')}</div></div>
       </details>
     </div>
     <div>
       <div class="rv"><b>먼저 확인할 것</b> <span class="muted" style="font-size:12.5px">${Math.min(3, todo.length)}개</span>
         <ul class="ck">${todo.slice(0, 3).map(li).join('')}</ul>
-        ${todo.length > 3 ? `<details><summary>${todo.length - 3}개 더 보기</summary><ul class="ck">${todo.slice(3).map(li).join('')}</ul></details>` : ''}
+        ${todo.length > 3 ? `<details name="d4" style="margin-top:2px"><summary>${todo.length - 3}개 더 보기</summary><div class="sbox"><ul class="ck">${todo.slice(3).map(li).join('')}</ul></div></details>` : ''}
       </div>
-      ${eligBlock()}
     </div>
+    ${elig ? `<div>${elig}</div>` : ''}
   </div>`;
 }
 
@@ -792,41 +905,42 @@ function p5() {
   const v = simv(), g0 = D.진단;
   // 생존 확률(가정) 옆에 같은 상권·업종의 실제 데이터를 나란히 보여 준다
   const dataLine = g0 && g0.연폐업률 != null ? `이 상권 ${esc(g0.업종)} 연 폐업률 <b>${pct(g0.연폐업률)}</b> · 평균영업기간 <b>${g0.평균영업기간}개월</b> <span class="st ok" style="padding:2px 8px">데이터</span>${dot('', g0.연폐업률출처 + ' · 평균영업기간은 같은 파일의 평균영업기간(개월). 모델과 데이터 중 어느 쪽이 맞다는 뜻이 아니라 나란히 보는 참고 값')}` : '';
-  if (!v) return `<div class="kicker">5 / 6 · 생존 확률</div><h1>아직 계산할 수 없어요</h1><p class="lead">매물과 필요 자금이 정해져야 계산해요.</p>${dataLine ? `<div class="one rv" style="margin-top:22px">참고 · ${dataLine}</div>` : ''}`;
+  if (!v) return `<h1>아직 계산할 수 없어요</h1><p class="lead">매물과 필요 자금이 정해져야 계산해요.</p>${dataLine ? `<div class="one rv" style="margin-top:22px">참고 · ${dataLine}</div>` : ''}`;
   const ok = modelReady(v), R = 104, C = 2 * Math.PI * R;
-  return `<div class="kicker">5 / 6 · 생존 확률</div><h1>이 대출로 ${v.개월}개월,<br>버틸 수 있을까요?</h1>
-  ${dataLine && ok ? `<div class="one rv" style="margin-top:14px;font-size:16px">생존 확률 <b>${pct(v.생존확률)}</b> <span class="st chk" style="padding:2px 8px">가정</span> · ${dataLine}</div>` : ''}
-  <div class="cols" style="grid-template-columns:auto minmax(0,1fr);gap:48px">
+  return `<h1>이 대출로 ${v.개월}개월, 버틸 수 있을까요?</h1>
+  ${dataLine && ok ? `<div class="one rv">${dataLine}</div>` : ''}
+  <div class="cols s5">
     <div class="rv">
-      <div class="gauge"><svg viewBox="0 0 240 240" width="240" height="240"><circle class="bg" cx="120" cy="120" r="${R}"/><circle class="fg" id="gf" cx="120" cy="120" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-to="${ok ? C * (1 - v.생존확률) : C}"/></svg>
-        <div class="c">${ok ? `<b>${cnt(v.생존확률, 'pct0')}</b><span>${v.횟수.toLocaleString('ko-KR')}번 중 버틴 비율</span>` : `<b style="font-size:24px;letter-spacing:-.03em">모델 보완 중</b><span>곧 숫자로 보여 드려요</span>`}</div></div>
-      <div class="one" style="text-align:center">${D.조합.확인시 ? (tab === '확인시' ? '확인 시 조합' : '기본 조합') + ' 기준' : ''}${dot('가정', '월별 잔고를 여러 번 돌려 한 번도 0 아래로 내려가지 않은 비율. 어떤 값을 넣었는지는 아래 "입력값과 출처"에서 볼 수 있어요')}</div>
-    </div>
-    <div>
-      <div class="rv" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="legend"><span><i></i>잔고 중앙값</span><span><i class="d"></i>하위 10% 선</span></div><button class="play" id="play">▶ 재생</button></div>
-      <div class="chartbox rv" id="cb" style="margin-top:10px"></div>
-      <div class="chips rv">
-        ${v.초기부진개월 ? `<div class="chip"><div class="l">초기 부진 구간</div><div class="v">1~${v.초기부진개월}개월차${dot('가정', '개점 후 첫 ' + v.초기부진개월 + '개월은 매출이 낮다고 봄. 이 구간의 잔고 중앙값 최저는 ' + v.초기부진_최저월 + '개월차 ' + won(v.초기부진_최저잔고))}</div></div>` : ''}
+      <div class="gauge"><svg viewBox="0 0 240 240"><circle class="bg" cx="120" cy="120" r="${R}"/><circle class="fg" id="gf" cx="120" cy="120" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-to="${ok ? C * (1 - v.생존확률) : C}"/></svg>
+        <div class="c">${ok ? `<b>${cnt(v.생존확률, 'pct0')}</b><span>${v.횟수.toLocaleString('ko-KR')}번 중 버틴 비율</span>` : `<b style="font-size:22px;letter-spacing:-.03em">모델 보완 중</b><span>곧 숫자로 보여 드려요</span>`}</div></div>
+      <div class="one" style="text-align:center">${D.조합.확인시 ? (tab === '확인시' ? '확인 시 조합' : '기본 조합') + ' 기준' : '생존 확률'}${dot('가정', '월별 잔고를 여러 번 돌려 한 번도 0 아래로 내려가지 않은 비율. 어떤 값을 넣었는지는 "입력값과 출처"에서 볼 수 있어요')}</div>
+      <div class="chips">
         ${v.위기월 ? `<div class="chip"><div class="l">위기 시점${v.위기_개점초기 ? ' · 개점 초기' : ''}</div><div class="v">${v.위기월}개월차${dot('가정', '잔고 중앙값이 처음 0 아래로 내려가는 달')}</div></div>
         <div class="chip"><div class="l">그때 잔고</div><div class="v">${won(v.위기잔고)}</div></div>` : `<div class="chip"><div class="l">위기 시점</div><div class="v">없음${dot('가정', '잔고 중앙값이 0 아래로 내려가지 않았어요. 위기 시점 = 잔고 중앙값이 처음 0 아래로 내려가는 달')}</div></div>
         <div class="chip"><div class="l">잔고가 가장 낮은 달</div><div class="v">${v.최저월}개월차 · ${won(v.최저잔고)}</div></div>`}
         <div class="chip"><div class="l">하위 10%가 0 아래</div><div class="v">${v.하위10_첫음수월 == null ? '없음' : v.하위10_첫음수월 + '개월차'}</div></div>
       </div>
+    </div>
+    <div>
+      <div class="rv" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="legend"><span><i></i>잔고 중앙값</span><span><i class="d"></i>하위 10% 선</span>${v.초기부진개월 ? `<span>초기 부진 1~${v.초기부진개월}개월차${dot('가정', '개점 후 첫 ' + v.초기부진개월 + '개월은 매출이 낮다고 봄. 이 구간의 잔고 중앙값 최저는 ' + v.초기부진_최저월 + '개월차 ' + won(v.초기부진_최저잔고))}</span>` : ''}</div><button class="play" id="play">▶ 재생</button></div>
+      <div class="chartbox rv" id="cb" style="margin-top:6px"></div>
       ${v.경고.map(x => `<div class="alert w rv"><i></i><div><span>${esc(x.split(' (')[0])}</span></div></div>`).join('')}
-      ${v.손익 ? `<details class="rv"><summary>왜 이 확률인가요</summary><div><span></span>${dot('가정', '월 손익 = 매출 × (1 − 변동비율) − 고정비. 고정비는 월세·관리비, 인건비, 공과금, 대출 상환, 기존 대출 이자, 새 점포 생활비 부담. 변동비는 재료비, 카드 수수료, 기타 변동비. 표는 회차 평균')}
-        <div class="dl">${Object.entries(v.손익).filter(([, x]) => x).map(([k, x]) => `<div><span>${esc(k)} ${x.회차수.toLocaleString('ko-KR')}번 · 월 매출 ${won(x.월매출)}</span><span>월 ${x.월손익 >= 0 ? '+' : ''}${won(x.월손익)} · 생존 ${pct(x.생존확률, 0)}</span></div>`).join('')}
+      ${v.생활비기준_만원 != null && v.입력['고정비: 새 점포 생활비 부담'] ? `<div class="one rv">새 점포가 내는 생활비 <b>월 ${won(v.생활비반영_만원)}</b>${dot(v.입력['고정비: 새 점포 생활비 부담'].표시, v.입력['고정비: 새 점포 생활비 부담'].출처)}${v.기존가게여유현금_만원 != null ? ` · 생활비 ${won(v.생활비기준_만원)} − 기존 가게 여유 현금 ${won(v.기존가게여유현금_만원)}` : ''}</div>` : ''}
+      ${v.손익 ? `<details class="rv" name="d5"><summary>왜 이 확률인가요</summary><div class="sbox">
+        <div class="dl">${Object.entries(v.손익).filter(([, x]) => x).map(([k, x], i) => `<div><span>${esc(k)} ${x.회차수.toLocaleString('ko-KR')}번 · 월 매출 ${won(x.월매출)}${i ? '' : dot('가정', '월 손익 = 매출 × (1 − 변동비율) − 고정비. 고정비는 월세·관리비, 인건비, 공과금, 대출 상환, 기존 대출 이자, 새 점포 생활비 부담. 변동비는 재료비, 카드 수수료, 기타 변동비. 표는 회차 평균')}</span><span>월 ${x.월손익 >= 0 ? '+' : ''}${won(x.월손익)} · 생존 ${pct(x.생존확률, 0)}</span></div>`).join('')}
         <div><span>월 고정비 ${won(v.고정비_만원 + (v.손익['정상 회차'] ? v.손익['정상 회차'].대출상환 : 0))} · 변동비 매출의 ${pct(v.변동비율, 0)}</span><span>손익분기 매출 ${won(v.손익분기매출_만원)}</span></div></div>
         ${v.업종평균가정 && v.업종평균가정.length ? `<div class="mapnote"><span class="st chk">업종 평균 가정</span> ${esc(v.업종평균가정.join(' · '))}은 같은 업종 자료가 없어 전 업종 평균을 썼어요</div>` : ''}
-        <div class="mapnote"><span class="st chk">보정한 가정</span> 부진 점포 확률과 부진 매출 범위는 상권 폐업률에 맞춰 조정했어요${v.데이터_36개월생존율 != null ? ` · 36개월 생존 ${pct(v.생존확률_36, 0)} (데이터 환산 ${pct(v.데이터_36개월생존율, 0)})` : ''}</div></div></details>` : ''}
-      ${v.생활비기준_만원 != null && v.입력['고정비: 새 점포 생활비 부담'] ? `<div class="one rv">새 점포가 내는 생활비 <b>월 ${won(v.생활비반영_만원)}</b>${dot(v.입력['고정비: 새 점포 생활비 부담'].표시, v.입력['고정비: 새 점포 생활비 부담'].출처)}${v.기존가게여유현금_만원 != null ? ` · 생활비 ${won(v.생활비기준_만원)} − 기존 가게 여유 현금 ${won(v.기존가게여유현금_만원)}` : ''}</div>` : ''}
-      ${v.민감도 ? `<details class="rv"><summary>가정을 바꾸면</summary><div class="dl">${Object.entries(v.민감도).map(([k, x]) => `<div><span>${esc(k)}${dot('가정', '같은 난수로 이 가정 하나만 바꿔 다시 계산한 생존 확률')}</span><span>${pct(x)}</span></div>`).join('')}</div></details>` : ''}
-      <details class="rv"><summary>입력값과 출처</summary><div class="dl">${Object.entries(v.입력).map(([k, x]) => `<div><span>${esc(k)}${dot(x.표시, x.출처)}</span><span>${Array.isArray(x.값) ? x.값.map(n => n.toLocaleString('ko-KR')).join('~') + '만' : typeof x.값 === 'object' && x.값 ? Object.values(x.값).join(' / ') : esc(x.값)}</span></div>`).join('')}</div></details>
+        <div class="mapnote" style="margin-bottom:8px"><span class="st chk">보정한 가정</span> 부진 점포 확률과 부진 매출 범위는 상권 폐업률에 맞춰 조정했어요${v.데이터_36개월생존율 != null ? ` · 36개월 생존 ${pct(v.생존확률_36, 0)} (데이터 환산 ${pct(v.데이터_36개월생존율, 0)})` : ''}</div></div></details>` : ''}
+      ${v.민감도 ? `<details class="rv" name="d5"><summary>가정을 바꾸면</summary><div class="sbox"><div class="dl">${Object.entries(v.민감도).map(([k, x]) => `<div><span>${esc(k)}${dot('가정', '같은 난수로 이 가정 하나만 바꿔 다시 계산한 생존 확률')}</span><span>${pct(x)}</span></div>`).join('')}</div></div></details>` : ''}
+      <details class="rv" name="d5"><summary>입력값과 출처</summary><div class="sbox"><div class="dl">${Object.entries(v.입력).map(([k, x]) => `<div><span>${esc(k)}${dot(x.표시, x.출처)}</span><span>${Array.isArray(x.값) ? x.값.map(n => n.toLocaleString('ko-KR')).join('~') + '만' : typeof x.값 === 'object' && x.값 ? Object.values(x.값).join(' / ') : esc(x.값)}</span></div>`).join('')}</div></div></details>
     </div>
   </div>`;
 }
 function drawChart(animate) {
   const v = simv(), box = $('#cb'); if (!v || !box) return;
-  const c = combo(), pay = c ? c.월별 : [], W = 720, H = 300, Lm = 6, Rm = 6, T = 30, B = 34, n = v.개월;
+  // 그림 크기를 상자 폭에 맞춘다(넓은 화면에서는 낮고 넓게, 좁은 화면에서는 글자가 작아지지 않게)
+  const W = Math.max(420, Math.min(900, Math.round(box.clientWidth) || 720)), H = Math.round(Math.max(200, Math.min(270, W * .42)));
+  const c = combo(), pay = c ? c.월별 : [], Lm = 6, Rm = 6, T = 30, B = 34, n = v.개월;
   const all = v.중앙값.concat(v.하위10, [0]), lo = Math.min(...all), hi = Math.max(...all);
   const x = i => Lm + (W - Lm - Rm) * i / (n - 1), y = val => T + (H - T - B) * (1 - (val - lo) / ((hi - lo) || 1));
   const path = a => a.map((val, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(val).toFixed(1)}`).join('');
@@ -866,10 +980,10 @@ function eligBlock() {      // 4단계: 코드가 '확인 필요'로 남긴 상�
   const ch = ADV.자격해석.filter(x => x.판정바뀜), rest = ADV.자격해석.filter(x => !x.판정바뀜);
   const proof = x => `<small>상품 문구 “${esc(x.인용)}”</small>${x.법령 ? `<small>${esc(x.법령.법령명)} ${esc(x.법령.조문번호)}(${esc(x.법령.조문제목)}) “${esc(x.법령.인용문)}”${dot('', '시행일 ' + x.법령.시행일 + ' · 조회일 ' + x.법령.조회일 + ' · 저장해 둔 조문 원문과 글자 그대로 대조했어요')}</small>` : ''}`;
   const hard = x => x.AI판정 === '어려울 가능성 높음' || x.AI판정 === '불가';
-  return `<div class="rv" style="margin-top:26px"><b>AI가 다시 본 상품</b> <span class="muted" style="font-size:12.5px">${ch.length}개</span>
-    ${ch.length ? ch.map(x => `<div class="ec" data-rule="${esc(x.규칙)}"><div class="h"><span>${esc(x.상품명)}</span><span class="st ${vcls(x.AI판정)}">${esc(x.AI판정)}</span></div>
-      <p>${esc(x.이유)}${hard(x) ? ' 그래서 확인 시 조합에서도 뺐어요.' : ''}</p><details><summary>근거 보기</summary>${proof(x)}</details></div>`).join('') : '<p class="mapnote">AI가 판정을 바꾼 상품은 없어요</p>'}
-    ${rest.length ? `<details><summary>나머지 ${rest.length}개 상품은 데이터가 없어 확인이 필요해요</summary><div>${rest.map(x => `<div class="pr"><span>${esc(x.상품명)}<small style="color:var(--ink2)">${esc(x.이유)}</small>${proof(x)}</span><span style="text-align:right;flex:none"><span class="st ${vcls(x.AI판정)}">${esc(x.AI판정)}</span></span></div>`).join('')}</div></details>` : ''}
+  return `<div class="rv">${ch.length ? '' : '<b>AI가 다시 본 상품</b>'}
+    ${ch.length ? `<details name="d4e" open style="margin-top:0"><summary><b style="font-size:15px;color:var(--ink)">AI가 다시 본 상품</b> 판정 바뀜 ${ch.length}개</summary><div class="ecs">${ch.map(x => `<div class="ec" data-rule="${esc(x.규칙)}"><div class="h"><span>${esc(x.상품명)}</span><span class="st ${vcls(x.AI판정)}">${esc(x.AI판정)}</span></div>
+      <p>${esc(x.이유)}${hard(x) ? ' 그래서 확인 시 조합에서도 뺐어요.' : ''}</p><details><summary>근거 보기</summary>${proof(x)}</details></div>`).join('')}</div></details>` : '<p class="mapnote">AI가 판정을 바꾼 상품은 없어요</p>'}
+    ${rest.length ? `<details name="d4e"><summary>나머지 ${rest.length}개는 확인이 필요해요</summary><div class="sbox"><div>${rest.map(x => `<div class="pr"><span>${esc(x.상품명)}<small style="color:var(--ink2)">${esc(x.이유)}</small>${proof(x)}</span><span style="text-align:right;flex:none"><span class="st ${vcls(x.AI판정)}">${esc(x.AI판정)}</span></span></div>`).join('')}</div></div></details>` : ''}
     <p class="mapnote">AI 판정은 참고예요. 최종 자격은 금융사·보증기관이 정해요.</p></div>`;
 }
 function alertBox() {      // 관심 상권에 매물이 없을 때: 매물 알림 받기 (데모: 실제 알림은 보내지 않고 누른 기록만 화면에 남긴다)
@@ -1227,6 +1341,7 @@ function staff() {
 function render() {
   const app = $('#app'), isStaff = view !== 'owner';
   $('#steps').style.display = isStaff ? 'none' : ''; $('#nav').style.display = isStaff ? 'none' : '';
+  document.body.classList.toggle('wz', !isStaff && step < 6);       // 1~5단계만 한 화면용 배치(body.wz)를 쓴다
   $('#steps').innerHTML = STEPS.map((n, i) => `<button data-step="${i + 1}" class="${i + 1 === step ? 'on' : i + 1 < step ? 'done' : ''}" aria-current="${i + 1 === step ? 'step' : 'false'}"><b>${i + 1}</b>${n}</button>`).join('');
   const lv = D.실시간, liveBar = !lv ? '' : `<div class="live">${lv.직접입력 ? '직접 입력한 값으로 계산한 결과예요' : '예시를 바꿔서 다시 계산한 결과예요'} · 입력값은 저장하지 않아요${lv.가정으로채운값 && lv.가정으로채운값.length ? ' · 기본값: ' + lv.가정으로채운값.map(esc).join(', ') : ''}${AIWAIT ? ' · <b>AI 해석 준비 중</b>' : ''}${lv.예시 ? ` · <button data-id="${esc(lv.예시)}">처음 예시로</button>` : ''}</div>`;
   app.innerHTML = `<div class="page ${dir < 0 ? 'back' : ''}">${liveBar}${view === 'staff' ? staff() : view === 'after' ? after() : [p1, p2, p3, p4, p5, p6][step - 1]()}</div>`;

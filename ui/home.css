@@ -226,3 +226,37 @@ main:has(#hm){padding-top:20px;padding-bottom:28px}
   .hm-fs,.hm-os{grid-template-columns:1fr}
   .hm-leg{grid-template-columns:1fr}
 }
+
+/* 넓은 화면(1101px 이상): 2단 배치. 왼쪽에 결론·숫자·버튼, 오른쪽에 탭 상자. 페이지는 스크롤하지 않고 탭 상자 안에서만 스크롤한다 */
+.hm-prev{display:none}
+@media (min-width:1101px){
+  main:has(#hm){max-width:1380px;padding-top:16px;padding-bottom:10px;min-height:0;height:calc(100vh - 108px);display:flex;flex-direction:column}      /* 108px = 머리말 높이. 위에 안내 띠가 있어도 남은 높이를 탭 상자가 채운다 */
+  main:has(#hm)>*{flex:none}
+  main:has(#hm)>.hm{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr) auto}
+  body:has(#hm) #nav{display:none}
+  .hm-prev{display:inline;margin-left:auto;font-size:12.5px;color:var(--ink3)}
+  .hm{grid-template-columns:500px minmax(0,1fr);gap:10px 16px;align-items:start}
+  .hm-fold{gap:12px}
+  .hm-foot{grid-column:1/-1}
+  .hm-hero{flex:none;gap:6px 22px;padding:26px 24px;border-radius:20px}
+  .hm-gauge{width:150px;height:150px}
+  .hm-gauge .c .n{font-size:38px}.hm-gauge .c .n small{font-size:15px}.hm-gauge .c .t{font-size:17px}.hm-gauge .c em{font-size:13px}
+  .hm-q{font-size:12.5px;min-height:0}
+  .hm-conc{font-size:18px;line-height:1.45;margin-top:4px}
+  .hm-rl{margin-top:8px;font-size:12px}
+  .hm-k3{gap:10px}
+  .hm-k{padding:12px 14px;border-radius:16px}
+  .hm-k .v{font-size:18px}
+  .hm-k .s{font-size:11.5px;white-space:normal;line-height:1.35}
+  .hm-fs{grid-template-columns:1fr 1fr;gap:10px}
+  .hm-f{padding:12px 12px 12px 14px;border-radius:14px;gap:10px}
+  .hm-f>em{display:none}
+  .hm-f small{font-size:12px}
+  .hm-act{padding:0;gap:6px}
+  .hm-bt{width:100%;flex-wrap:nowrap}
+  .hm-bt>button{padding:13px 14px;font-size:15px}
+  .hm-bt>.pri{min-width:0;flex:1}
+  .hm-tabs{align-self:stretch;min-height:500px;display:flex;flex-direction:column;padding:4px 22px 0;overflow:hidden}
+  .hm-tb{flex:none}
+  .hm-pn{flex:1;min-height:0;overflow-y:auto;padding:16px 6px 18px 0}
+}

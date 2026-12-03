@@ -189,7 +189,6 @@ function hmMore() {              // 자세히 보기: 모두 접어 둔다. 하�
   add('area', '상권 위험도', g ? esc(g.판정) : '확인 필요', g ? `<p class="hm-ln">${g.연폐업률 != null ? `연 폐업률 <b>${pct(g.연폐업률)}</b>${dot('', g.연폐업률출처)}` : '폐업률 데이터가 없어요'} <button type="button" class="hm-lnk" data-step="2">2단계에서 보기</button></p>` : '');
   add('ai', 'AI 설명', '', aiBlock());
   add('opt', '선택지 비교', (D.선택지 || []).length ? D.선택지.length + '가지' : '', hmOpts());
-  add('x6', '더 살펴보기', '확률 올리기 · 세금 · 갈아타기', x6Block());
   add('todo', '확인 필요', todo.length + '개', todo.length ? `<ul class="ck">${todo.map(([a, b]) => `<li><label><input type="checkbox"><span>${esc(a)}<small>${esc(b)}</small></span></label></li>`).join('')}</ul>` : '');
   add('rule', '판단 근거', D.규칙.length + '개', D.규칙.length ? `<div class="dl">${D.규칙.map(r => `<div data-rule="${esc(r.번호)}"><span><span class="hm-tag">${esc(ruleLabel(r.번호))}</span></span><span>${esc(r.내용)}</span></div>`).join('')}</div>` : '');
   return `${k.다음행동 ? `<p class="hm-next"><b>다음 행동</b>${esc(k.다음행동)}</p>` : ''}<div class="hm-acc">${A.join('')}</div>`;
@@ -197,6 +196,7 @@ function hmMore() {              // 자세히 보기: 모두 접어 둔다. 하�
 function hmTabs(W) {
   const T = [], sl = hmSliders() + hmChartCard(W);
   if (sl) T.push(['sl', '직접 바꿔 보기', sl]);
+  const x6 = x6Block(); if (x6) T.push(['x6', '더 살펴보기', x6]);
   T.push(['more', '자세히 보기', hmMore()]);
   T.push(['qa', '물어보기', '<div id="qa"></div>']);
   if (!T.some(t => t[0] === HM.tab)) HM.tab = T[0][0];
@@ -214,7 +214,7 @@ function p6() {
   setTimeout(hmInit, 0);
   return `<div class="hm" id="hm">
     <div class="hm-fold" id="hm-fold">
-      <div class="hm-top"><span class="kicker">6 / 6 · 결과 요약</span><h1>${esc(s.관심지역 || s.지역)} ${esc(s.업종)} ${esc(s.희망용도 || '')}</h1></div>
+      <div class="hm-top"><span class="kicker">6 / 6 · 결과 요약</span><h1>${esc(s.관심지역 || s.지역)} ${esc(s.업종)} ${esc(s.희망용도 || '')}</h1><button type="button" class="hm-lnk hm-prev" data-step="5">이전 단계</button></div>
       ${hmHero(W)}
       ${hmK3()}
       ${hmFeatures()}
@@ -229,7 +229,7 @@ function p6() {
 function hmFold() {              // 넓은 화면에서는 첫 화면이 창 높이를 채우게 해서 탭이 그 아래로 가게 한다
   const f = $('#hm-fold'); if (!f) return;
   f.style.minHeight = '';
-  if (innerWidth <= 1000 || innerHeight < 620) return;
+  if (innerWidth <= 1000 || innerWidth > 1100 || innerHeight < 620) return;      // 1100px보다 넓으면 2단 배치라 채울 필요가 없다
   let y = 0, e = f; while (e) { y += e.offsetTop; e = e.offsetParent; }
   const h = innerHeight - y - 14, n = f.offsetHeight;
   if (h > n) f.style.minHeight = Math.min(h, n + 220) + 'px';
@@ -388,17 +388,17 @@ document.addEventListener('toggle', e => {       // 펼친 항목을 기억해�
 /* ---------- 탭 ---------- */
 function hmOpen(key) { const d = $('#hm-d-' + key); if (d) { d.open = true; if (HM.open) HM.open[key] = true; } return d; }
 function hmTab(k, scroll, byUser) {
+  if (k === 'more' && !byUser && $('[data-hmtab="x6"]')) k = 'x6';      // 기능 카드·갈아타기·features.js가 부르면 '더 살펴보기' 탭을 연다
   if (!$(`[data-hmtab="${k}"]`)) return;
   HM.tab = k;
   $$('[data-hmtab]').forEach(b => b.setAttribute('aria-selected', b.dataset.hmtab === k));
   $$('.hm-pn').forEach(p => { p.hidden = p.dataset.pn !== k; });
   if (k === 'sl') { const W = hmW(); if (HM.cs) hmDraw(HM.cs); else if (W) hmChartTo(W, false); }
   if (k === 'qa') drawQA();
-  if (k === 'more' && !byUser) hmOpen('x6');             // 기능 카드·갈아타기·features.js가 부르면 '더 살펴보기'(#x6)를 펼쳐 둔다
   const el = $('#hm-tabs');
   if (scroll && el && el.getBoundingClientRect().top > 140) el.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
-function hmGoX6() { hmTab('more'); const d = hmOpen('x6'); if (d) d.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+function hmGoX6() { hmTab('x6', true); }
 document.addEventListener('input', e => {
   const id = e.target.id; if (id !== 'hm-own' && id !== 'hm-term' && id !== 'hm-sales') return;
   const r = D.바꿔보기.범위;

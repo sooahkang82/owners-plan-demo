@@ -167,3 +167,61 @@ h1.sf-h{font-size:22px;line-height:1.25;letter-spacing:-.035em;margin:0 0 3px;fo
   .sf-rows.k>div>span:first-child{width:auto}
   .sf-act button{flex:1 1 100%}
 }
+
+/* ---------- 한 화면 구성 (2단 + 접힌 항목) ---------- */
+.sf-2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0 26px;align-items:start}
+.sf-2.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.sf-2>section{min-width:0}
+.sf-2>section+section{border-left:1px solid var(--line);padding-left:26px;align-self:stretch}
+.sf-folds{margin-top:12px;border-bottom:1px solid var(--line)}
+.sf-folds .sf-more{margin:0;padding:9px 0}
+.sf-folds .sf-more>summary .rn{margin-left:8px}
+.sf-ck.one{gap:8px}
+.sf-ck.one label{font-size:13.5px}
+.sf-ck.one span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sf-r .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sf-act .sf-foot{margin-left:auto}
+
+/* 넓은 화면: 창 높이에 맞추고 탭 안쪽만 스크롤 */
+@media (min-width:761px){
+  .sf{gap:12px;height:calc(100vh - 148px);min-height:560px}
+  .sf>*{flex:none}
+  .sf-top{align-items:center}
+  .sf-top>div{display:flex;align-items:baseline;gap:14px;min-width:0}
+  h1.sf-h{font-size:20px;margin:0;white-space:nowrap}
+  .sf-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sf-sel select{padding:7px 36px 7px 12px;font-size:13.5px;border-radius:10px}
+  .sf-vd{grid-template-columns:minmax(0,1fr) 270px;padding:14px 26px;border-radius:18px}
+  .sf-vd .a{gap:18px}
+  .sf-vi{width:50px;height:50px}.sf-vi svg{width:28px;height:28px}
+  .sf-vd .by{font-size:12.5px}
+  .sf-vd .w{font-size:30px}
+  .sf-vd .why{margin-top:3px;font-size:14.5px;-webkit-line-clamp:1}
+  .sf-vd .b{padding-left:26px}
+  .sf-vd .b .l{font-size:13px}
+  .sf-vd .b .n{font-size:46px}
+  .sf-vd .b .n.na{font-size:28px;line-height:1.6}
+  .sf-vd .b .d{font-size:12px;margin-top:0}
+  .sf-m{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:baseline;padding:10px 18px;border-radius:14px}
+  .sf-m .l{grid-column:1 / 3;font-size:12px}
+  .sf-m .v{font-size:20px;margin-top:1px}
+  .sf-m .d{margin:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sf>.sf-box{flex:1 1 0;min-height:0;display:flex;flex-direction:column;border-radius:16px}
+  .sf-tabs{flex:none}
+  .sf-tabs button{padding:9px 10px 8px;font-size:13.5px}
+  .sf-panel{flex:1 1 0;min-height:0;overflow-y:auto;padding:16px 22px 14px;scrollbar-width:thin}
+  .sf h3{margin-bottom:8px;font-size:13.5px}
+  .sf-r{padding:8px 0;font-size:14px;gap:10px}
+  .sf-r.it{grid-template-columns:24px minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,1.2fr) auto}
+  .sf-sig{margin-top:8px;font-size:12px}
+  .sf-ol{font-size:13.5px;line-height:1.5}
+  .sf-ol li+li{margin-top:5px}
+  .sf-rows>div{padding:7px 0;font-size:13px}
+  .sf-rows small{font-size:11.5px;margin-top:1px}
+  .sf-act button{padding:7px 13px;font-size:12.5px;border-radius:10px}
+}
+@media (max-width:760px){
+  .sf-2,.sf-2.wide{grid-template-columns:1fr}
+  .sf-2>section+section{border-left:0;padding-left:0;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+  .sf-act .sf-foot{margin-left:0;flex:1 1 100%}
+}

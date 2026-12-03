@@ -1,25 +1,25 @@
 /* 기능 화면(버틸 가능성 올리기 · 세금 비교 · 대출 갈아타기 · 출점 후 관리) 공통 스타일. 클래스는 모두 fx- 로 시작한다
    3차 개편: 답 하나(.fx-ans) → 핵심 숫자 3개 이하(.fx-kf) → 그림 하나(.fx-viz / .fx-txg) → 자세히 보기(.fx-more) → 버튼 하나(.fx-acts)
    색: 화면마다 답의 상태색(--acc) 하나만. 나머지는 회색과 흰색, 보라는 버튼에만 쓴다 */
-.fx{--fx-r:16px;--fx-gap:16px;--fx-grey:#C9CCD8;--fx-dark:#9AA0B0;--acc:var(--warn);--acc-bg:var(--warn-bg);--acc-bar:#E0921A;container-type:inline-size}
+.fx{--fx-r:16px;--fx-gap:12px;--fx-grey:#C9CCD8;--fx-dark:#9AA0B0;--acc:var(--warn);--acc-bg:var(--warn-bg);--acc-bar:#E0921A;container-type:inline-size}
 .fx[data-k=good]{--acc:var(--ok);--acc-bg:var(--ok-bg);--acc-bar:#2BA177}
 .fx[data-k=warn]{--acc:var(--warn);--acc-bg:var(--warn-bg);--acc-bar:#E0921A}
 .fx[data-k=bad]{--acc:var(--no);--acc-bg:var(--no-bg);--acc-bar:#E2705F}
 .fx>*+*{margin-top:var(--fx-gap)}
 .fx>div:empty{display:none}
-#x6b>.fx{margin-top:16px}
+#x6b>.fx{margin-top:12px}
 .fx .mapnote{margin:0}
-.fx-card{background:#fff;border:1px solid var(--line);border-radius:var(--fx-r);padding:14px 20px;min-width:0}
+.fx-card{background:#fff;border:1px solid var(--line);border-radius:var(--fx-r);padding:12px 18px;min-width:0}
 
 /* 답: 상태 아이콘 + 가장 큰 한 줄 */
-.fx-ans{display:flex;align-items:center;gap:16px;border-radius:var(--fx-r);padding:16px 22px;background:var(--acc-bg)}
-.fx .fx-ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--acc-bar)}
-.fx-ic svg{width:24px;height:24px;display:block}
+.fx-ans{display:flex;align-items:center;gap:14px;border-radius:var(--fx-r);padding:12px 18px;background:var(--acc-bg)}
+.fx .fx-ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--acc-bar)}
+.fx-ic svg{width:22px;height:22px;display:block}
 .fx-ans .t{flex:1 1 0;min-width:0}
 .fx-ans .lb{display:block;font-size:12.5px;font-weight:700;color:var(--ink2)}
-.fx-ans strong{display:block;font-size:27px;font-weight:800;letter-spacing:-.04em;line-height:1.28;margin-top:1px}
+.fx-ans strong{display:block;font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.28;margin-top:1px}
 .fx-ans strong em{font-style:normal;color:var(--acc);font-variant-numeric:tabular-nums}
-.fx-ans p{font-size:13.5px;color:var(--ink2);font-weight:500;margin:3px 0 0;display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap}
+.fx-ans p{font-size:13px;color:var(--ink2);font-weight:500;margin:2px 0 0;display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap}
 .fx-tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--ink3);background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:99px;padding:1px 9px;white-space:nowrap}
 
 /* 핵심 숫자 (3개 이하) */
@@ -31,9 +31,11 @@
 /* 그림 하나: 가로 막대 줄 */
 .fx-vh{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-bottom:6px}
 .fx-vh>b{font-size:14px;font-weight:800}
-.fx-row{display:grid;grid-template-columns:230px minmax(0,1fr) 84px;gap:14px;align-items:center;min-height:28px}
-.fx-row .nm{font-size:13.5px;font-weight:700;color:var(--ink2);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fx-row .nm small{font-size:12px;font-weight:500;color:var(--ink3);margin-left:8px}
+.fx-row{display:grid;grid-template-columns:176px minmax(0,1fr) 64px;gap:14px;align-items:center;min-height:26px;padding:3px 0}
+.fx-row .nm{font-size:13.5px;font-weight:700;color:var(--ink2);min-width:0;line-height:1.3;overflow-wrap:anywhere}
+.fx-row .nm b{font-weight:inherit}
+.fx-row .nm small,.fx-row .val small{display:block;font-size:12px;font-weight:500;color:var(--ink3);line-height:1.3;white-space:normal}
+.fx-row .val b{font-weight:inherit}
 .fx-row .val{font-size:14px;font-weight:700;color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fx-row .bar{position:relative;display:block;height:14px;border-radius:99px;background:#F0F1F5}
 .fx-row .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;min-width:0;transition:width .55s cubic-bezier(.2,.7,.2,1)}
@@ -46,14 +48,18 @@
 .fx-row.ax .bar{height:16px;background:none}
 .fx-row.ax .bar b{position:absolute;bottom:0;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--ink3);white-space:nowrap;line-height:1.3}
 .fx-row.ax .bar b.l{transform:translateX(-100%);padding-right:4px}.fx-row.ax .bar b.r{transform:none;padding-left:4px}
-.fx-pair .fx-row{grid-template-columns:90px minmax(0,1fr) 100px;min-height:32px}
+.fx-pair .fx-row{grid-template-columns:76px minmax(0,1fr) 92px;min-height:28px}
+.fx-chg{font-size:14px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.fx-txr .fx-row{grid-template-columns:128px minmax(0,1fr) 150px}
+.fx-txr .fx-row .bar{height:12px}
+.fx-txr .fx-row.best .val small{color:var(--acc);font-weight:800}
 .fx-pair .fx-row .bar{height:16px}
 
 /* 자세히 보기 */
-.fx details.fx-more{margin-top:var(--fx-gap)}
-.fx-more>summary{font-size:13.5px;font-weight:700;color:var(--ink2)}
+.fx details.fx-more{margin-top:0}
+.fx-more>summary{font-size:13.5px;font-weight:700;color:var(--ink2);min-height:40px}
 .fx details.fx-more:not([open])>summary::after{transform:rotate(45deg);margin-top:-3px}   /* 바깥 details가 열려 있어도 닫힌 화살표로 */
-.fx-mb{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--fx-r);padding:4px 20px 16px}
+.fx-mb{clear:both;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:var(--fx-r);padding:4px 20px 16px}
 .fx-sec{margin-top:14px}
 .fx-sec+.fx-sec,#afb3{border-top:1px solid var(--line);padding-top:2px;margin-top:14px}
 .fx-sec h4{font-size:13px;font-weight:800;margin:12px 0 6px;color:var(--ink)}
@@ -80,37 +86,23 @@
 .fx-tb th.best{color:var(--acc)}
 
 /* 다음 행동: 버튼 하나 */
+.fx-foot{display:flow-root}
 .fx-acts{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}
-.fx-btn{flex:none;border:0;background:var(--p);color:#fff;border-radius:99px;padding:11px 22px;font-size:14.5px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .2s}
+.fx-foot>.fx-acts{float:left;margin-right:16px;min-height:40px;max-width:100%}
+.fx-btn{flex:none;border:0;background:var(--p);color:#fff;border-radius:99px;padding:10px 20px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .2s}
 .fx-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(98,70,229,.28)}
 .fx-demo{font-size:12.5px;font-weight:600;color:var(--ink3)}
 .fx-demo:empty{display:none}
-.fx-end{margin-left:auto;font-size:12px;color:var(--ink3);text-align:right}
-
-/* ---------- 2. 세금 비교: 네 가지를 작은 카드 네 장으로 ---------- */
-.fx-txg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--fx-gap)}
-.fx-tx{background:#fff;border:1.5px solid var(--line);border-radius:var(--fx-r);padding:14px 18px;min-width:0;display:grid;gap:6px;align-content:start}
-.fx-tx .t b{display:block;font-size:15px;font-weight:800}
-.fx-tx .t small{display:block;font-size:12px;color:var(--ink3);font-weight:600}
-.fx-tx .amt{font-size:20px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.fx-tx .amt small{font-size:12px;color:var(--ink3);font-weight:600}
-.fx-tx .bar{height:6px;border-radius:99px;background:#F0F1F5;overflow:hidden;display:block}
-.fx-tx .bar i{display:block;height:100%;border-radius:99px;background:var(--fx-grey);transition:width .6s cubic-bezier(.2,.7,.2,1)}
-.fx-tx .why{font-size:12px;font-weight:600;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fx-tx.best{border-color:var(--acc-bar)}
-.fx-tx.best .bar i{background:var(--acc-bar)}
-.fx-tx.best .why{color:var(--acc);font-weight:800}
-.fx-tx.na{background:#FAFAFC}
-.fx-tx.na .t,.fx-tx.na .amt,.fx-tx.na .bar{opacity:.45}
+.fx-end{float:right;font-size:12px;color:var(--ink3);text-align:right;line-height:40px}
 
 /* (예전 이름) */
 .fx-hl{font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.3}
 .fx-hs{margin-top:6px;font-size:13px;font-weight:600;color:var(--ink3)}
 
 /* ---------- 4. 출점 후 관리 ---------- */
-.fx-after>.kicker{color:var(--ink3);margin-bottom:-4px}
-.fx-after .fx-ans strong{font-size:32px}
-.fx-after .fx-ans .fx-ic{width:46px;height:46px}
+.fx-after .fx-ans strong{font-size:30px}
+.fx-after .fx-ans .fx-ic{width:44px;height:44px}
+.fx-after .fx-ans{padding:16px 22px}
 .fx-leg{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink3);font-weight:500}
 .fx-leg span{display:inline-flex;align-items:center;gap:6px}
 .fx-leg i{display:inline-block}
@@ -134,7 +126,10 @@
 .fx-svg.drag .pt:hover .c,.fx-svg.on .c{r:9.5}
 .fx-svg.on{cursor:ns-resize}
 .fx-after[data-k=good] .fx-svg,.fx-after[data-k=good] .fx-in{--acc-bar:#E0921A;--acc:var(--warn)}
-.fx-line{margin-bottom:0;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;font-size:14.5px;font-weight:600;color:var(--ink2);padding:0 4px}
+.fx-rl{display:flex;gap:8px 28px;align-items:center;flex-wrap:wrap}
+.fx-rl #afb2{flex:1 1 300px;min-width:0}
+.fx-line{margin:0;display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--ink2)}
+.fx-line>b{font-size:13px;color:var(--ink)}
 .fx-link{border:0;background:none;padding:0;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .fx-link::after{content:" ›"}
 .fx-in{margin-top:4px;gap:8px}
@@ -144,7 +139,7 @@
 .fx-in input.low{border-color:var(--line);background:#fff;color:var(--acc)}
 .fx-in input:disabled{background:var(--bg);color:var(--ink2)}
 .fx-tools{margin-top:12px}
-.fx-ratew{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-right:auto}
+.fx-ratew{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
 .fx-ratew b{font-size:13px}
 .fx-ratew small{font-size:12px;color:var(--ink3)}
 .fx-rate{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:#fff;transition:border-color .2s}
@@ -156,31 +151,26 @@
 
 /* 패널이 좁을 때 (탭 안에 들어가 폭이 줄어든 경우 포함) */
 @container (max-width:860px){
-  .fx-ans strong{font-size:23px}
+  .fx-ans strong{font-size:22px}
   .fx-after .fx-ans strong{font-size:26px}
-  .fx-txg{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fx-row{grid-template-columns:190px minmax(0,1fr) 70px}
 }
 @container (max-width:560px){
   .fx{--fx-gap:12px}
-  .fx-ans{padding:14px 16px;gap:12px;align-items:flex-start}
+  .fx-ans,.fx-after .fx-ans{padding:12px 14px;gap:12px;align-items:flex-start}
   .fx-ans strong,.fx-after .fx-ans strong{font-size:20px}
   .fx .fx-ic,.fx-after .fx-ans .fx-ic{width:32px;height:32px}.fx-ic svg{width:19px;height:19px}
   .fx-card{padding:12px 14px}
   .fx-k{padding:8px 10px}
   .fx-k small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .fx-k b{font-size:14.5px}
-  .fx-row{grid-template-columns:minmax(0,1fr) 64px;gap:2px 10px;padding:3px 0}
-  .fx-row .nm{grid-column:1/-1}
-  .fx-row.ax .nm{display:none}
-  .fx-pair .fx-row{grid-template-columns:minmax(0,1fr) 84px}
-  .fx-tx{padding:12px}
-  .fx-tx .amt{font-size:17px}
+  .fx-row{grid-template-columns:132px minmax(0,1fr) 56px;gap:10px}
+  .fx-row .val{font-size:13px}
+  .fx-pair .fx-row{grid-template-columns:64px minmax(0,1fr) 84px}
+  .fx-txr .fx-row{grid-template-columns:96px minmax(0,1fr) 116px}
   .fx-mb{padding:2px 14px 14px}
   .fx-st{grid-template-columns:1fr}
   .fx-st>span{text-align:left}
-  .fx-acts .fx-btn{flex:1 1 auto}
-  .fx-end{margin-left:0;text-align:left;flex:1 1 100%}
+  .fx-end{float:none;display:block;clear:both;text-align:left;line-height:1.5;padding-top:6px}
   .fx-hint{margin-left:0;flex:1 1 100%}
   .fx-in{grid-template-columns:repeat(3,1fr)}
 }
